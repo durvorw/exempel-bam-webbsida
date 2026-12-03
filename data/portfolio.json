@@ -1,0 +1,79 @@
+{
+  "sample": true,
+  "benchmark": "OMX Stockholm PI",
+  "benchmarkShort": "OMXSPI",
+  "holdings": [
+    {
+      "name": "Lorem AB",
+      "sector": "Industrials",
+      "weight": 11.8,
+      "ret": 42.6
+    },
+    {
+      "name": "Ipsum Holding",
+      "sector": "Financials",
+      "weight": 10.4,
+      "ret": 18.1
+    },
+    {
+      "name": "Dolor Medical",
+      "sector": "Health Care",
+      "weight": 9.2,
+      "ret": -6.4
+    },
+    {
+      "name": "Sit Amet Group",
+      "sector": "Consumer",
+      "weight": 8.7,
+      "ret": 27.9
+    },
+    {
+      "name": "Consectetur Tech",
+      "sector": "Technology",
+      "weight": 8.1,
+      "ret": 63.2
+    },
+    {
+      "name": "Adipiscing Bank",
+      "sector": "Financials",
+      "weight": 7.6,
+      "ret": 12.4
+    },
+    {
+      "name": "Elit Fastigheter",
+      "sector": "Real Estate",
+      "weight": 6.9,
+      "ret": -11.8
+    },
+    {
+      "name": "Sed Do Energy",
+      "sector": "Energy",
+      "weight": 6.3,
+      "ret": 8.7
+    },
+    {
+      "name": "Eiusmod Software",
+      "sector": "Technology",
+      "weight": 5.8,
+      "ret": 35
+    },
+    {
+      "name": "Tempor Retail",
+      "sector": "Consumer",
+      "weight": 5.2,
+      "ret": -3.1
+    },
+    {
+      "name": "Incididunt Nordic Fund",
+      "sector": "Fund",
+      "weight": 9.5,
+      "ret": 14.6
+    },
+    {
+      "name": "Cash",
+      "sector": "–",
+      "weight": 10.5,
+      "ret": null
+    }
+  ]
+}

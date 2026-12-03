@@ -1,0 +1,34 @@
+{
+  "partners": [
+    {
+      "name": "Länsförsäkringar Östgöta",
+      "logo": "img/partners/lansforsakringar-ostgota.svg",
+      "ratio": 4.89,
+      "main": true
+    },
+    {
+      "name": "Quartr",
+      "logo": "img/partners/quartr.svg",
+      "ratio": 6.84,
+      "main": false
+    },
+    {
+      "name": "ABG Sundal Collier",
+      "logo": "img/partners/abg.svg",
+      "ratio": 5.69,
+      "main": false
+    },
+    {
+      "name": "Pareto Securities",
+      "logo": "img/partners/pareto.svg",
+      "ratio": 2.5,
+      "main": false
+    },
+    {
+      "name": "Spiltan Fonder",
+      "logo": "img/partners/spiltan.svg",
+      "ratio": 2.96,
+      "main": false
+    }
+  ]
+}

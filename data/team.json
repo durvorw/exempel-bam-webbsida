@@ -1,0 +1,179 @@
+{
+  "people": [
+    {
+      "group": "ceo",
+      "name": "Carl Röjvall",
+      "role": "CEO & President",
+      "programme": "M.Sc. Business and Economics, year 3 · B.Sc. Philosophy, year 1",
+      "photo": "img/team/carl-rojvall.jpg"
+    },
+    {
+      "group": "leadership",
+      "name": "Nils Olofsson",
+      "role": "Head of Equity Research",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/nils-olofsson.jpg"
+    },
+    {
+      "group": "leadership",
+      "name": "Pontus Pragert",
+      "role": "Portfolio Manager",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/pontus-pragert.jpg"
+    },
+    {
+      "group": "leadership",
+      "name": "Hugo Winqvist",
+      "role": "Head of M&A",
+      "programme": "M.Sc. Industrial Engineering and Management, year 5",
+      "photo": "img/team/hugo-winqvist.jpg"
+    },
+    {
+      "group": "leadership",
+      "name": "Ludvig Lindman Lindqvist",
+      "role": "Head of External Relations",
+      "programme": "M.Sc. Mechanical Engineering, year 4 · M.Sc. Business and Economics, year 3",
+      "photo": "img/team/ludvig-lindman-lindqvist.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Ruben Höglund",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 5",
+      "photo": "img/team/ruben-hoglund.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Viktor Mailund Pärsson",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 4",
+      "photo": "img/team/viktor-mailund-parsson.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Anton Hedlöf",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/anton-hedlof.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "William Millert",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 2",
+      "photo": "img/team/william-millert.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Axel Björkenheim",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/axel-bjorkenheim.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Nils Dahlberg",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/nils-dahlberg.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Erik Johnsson",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 5 · on exchange",
+      "photo": "img/team/erik-johnsson.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Marc Perman",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 4 · on exchange",
+      "photo": "img/team/marc-perman.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Ida Bergqvist",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 3 · on exchange",
+      "photo": "img/team/ida-bergqvist.jpg"
+    },
+    {
+      "group": "senior",
+      "name": "Gustaf Scharin",
+      "role": "Senior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 3 · on exchange",
+      "photo": "img/team/gustaf-scharin.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Gustav Sandberg",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Mechanical Engineering, year 2",
+      "photo": "img/team/gustav-sandberg.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Isabelle Ekbäck",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 2",
+      "photo": "img/team/isabelle-ekback.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Noah Billger",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Business and Economics, year 2",
+      "photo": "img/team/noah-billger.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Noah Weinberg",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 2",
+      "photo": "img/team/noah-weinberg.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Adam Mella",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 1",
+      "photo": "img/team/adam-mella.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Emily Bjernetun",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 1",
+      "photo": "img/team/emily-bjernetun.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Ludwig Brodd Florin",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. International Business and Economics, year 1",
+      "photo": "img/team/ludwig-brodd-florin.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Mathilda Karlsson",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 1",
+      "photo": "img/team/mathilda-karlsson.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Nils Österström",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. International Business and Economics, year 1",
+      "photo": "img/team/nils-osterstrom.jpg"
+    },
+    {
+      "group": "junior",
+      "name": "Sixten Larsen",
+      "role": "Junior Equity Analyst",
+      "programme": "M.Sc. Industrial Engineering and Management, year 1",
+      "photo": "img/team/sixten-larsen.jpg"
+    }
+  ]
+}

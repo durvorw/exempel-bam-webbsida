@@ -1,0 +1,5 @@
+.DS_Store
+Thumbs.db
+# old page images, no longer used by the site
+pages/
+.claude/settings.local.json

@@ -1,0 +1,348 @@
+{
+  "site": {
+    "email": "bam@borsgruppen.se",
+    "partnerEmail": "bam.external@borsgruppen.se",
+    "linkedin": "https://www.linkedin.com/company/b%C3%B6rsgruppen-asset-management",
+    "borsgruppen": "https://www.borsgruppenliu.com/",
+    "nordnet": "https://www.nordnet.se/forum/medlem/borsgruppen-asset-management"
+  },
+  "home": {
+    "hero": {
+      "since": "Since 2017",
+      "members": "active members",
+      "title": "Learn to invest by investing.",
+      "subtitle": "The student investment fund at Linköping University",
+      "mainButton": "Get involved",
+      "secondButton": "Read our analyses"
+    },
+    "audiences": [
+      {
+        "title": "For partners",
+        "text": "Work with a committed group of students who analyse Nordic companies every week."
+      },
+      {
+        "title": "For employers",
+        "text": "Meet analysts from business, industrial engineering and engineering programmes."
+      },
+      {
+        "title": "For students",
+        "text": "Learn valuation hands-on. We recruit at Nolle-P and in January, and exchange students can join BAM International."
+      }
+    ],
+    "howItWorks": {
+      "title": "How BAM works",
+      "link": "More about BAM →",
+      "steps": [
+        {
+          "title": "Learn",
+          "text": "New members spend their first semester in training led by our senior analysts, ending in a pitch competition."
+        },
+        {
+          "title": "Analyse",
+          "text": "Analysts research Nordic companies and write full equity reports."
+        },
+        {
+          "title": "Pitch",
+          "text": "Every idea is pitched to the investment committee, which decides whether to invest."
+        },
+        {
+          "title": "Invest",
+          "text": "Approved ideas go into a real, diversified portfolio that we follow over time."
+        }
+      ]
+    },
+    "international": {
+      "label": "New programme",
+      "title": "BAM International",
+      "text": "On exchange in Linköping? Join BAM for a semester, attend our training sessions and pitch a company to the investment committee.",
+      "button": "Learn more"
+    },
+    "partners": {
+      "title": "Our partners",
+      "link": "About our partnerships →"
+    },
+    "joinCard": {
+      "title": "Join BAM",
+      "text": "We recruit at Nolle-P in the autumn and again in January. Interest and ambition matter more than previous knowledge.",
+      "button": "How to apply"
+    },
+    "partnerCard": {
+      "title": "Partner with us",
+      "text": "Meet motivated analysts through case evenings, guest lectures and early recruitment.",
+      "button": "Become a partner"
+    }
+  },
+  "about": {
+    "header": {
+      "title": "About BAM",
+      "intro": "Founded in 2017, BAM is the first and only student-run investment fund at Linköping University."
+    },
+    "whoWeAre": {
+      "title": "Who we are",
+      "lead": "BAM is a wholly owned subsidiary of Börsgruppen, Sweden's largest student finance association with about 5,300 members. Our investments are made independently of Börsgruppen and its board.",
+      "text": "Since merging with Börsgruppen's analysis committee in 2020/21, BAM offers more positions and runs a structured programme where students learn company analysis and valuation and apply it to a real portfolio."
+    },
+    "howWeInvest": {
+      "title": "How we invest",
+      "principles": [
+        {
+          "title": "Broad diversification",
+          "text": "Listed companies, funds and bonds, spread across industries and regions. Core markets are the Nordics, Germany, the UK, the US and Canada."
+        },
+        {
+          "title": "Sustainability screening",
+          "text": "We follow Swedbank Robur's policy and exclude companies with over 5% of revenue from tobacco, controversial weapons, pornography or fossil fuels."
+        },
+        {
+          "title": "At least SEK 100 million",
+          "text": "Companies with a market capitalisation below SEK 100 million are outside our universe."
+        },
+        {
+          "title": "Three-way review",
+          "text": "Every company is assessed on ecological, social and economic sustainability before it can become a holding."
+        }
+      ]
+    },
+    "committee": {
+      "title": "How the committee works",
+      "steps": [
+        {
+          "title": "Internal training",
+          "text": "New members spend their first semester in training led by senior analysts, ending in a junior analyst competition."
+        },
+        {
+          "title": "Junior analyst",
+          "text": "Writes analyses and pitches ideas to the investment committee."
+        },
+        {
+          "title": "Senior analyst",
+          "text": "Takes on more responsibility after time as a junior analyst."
+        },
+        {
+          "title": "Portfolio manager",
+          "text": "Chosen within the committee from the senior analysts."
+        }
+      ],
+      "note": "The chair is elected at Börsgruppen's spring meeting, like the other board members."
+    },
+    "nordnet": {
+      "title": "Holdings and performance",
+      "text": "The portfolio is published on our Nordnet profile.",
+      "button": "View on Nordnet"
+    }
+  },
+  "analyses": {
+    "header": {
+      "title": "Analyses",
+      "intro": "Equity research written by BAM's student analysts."
+    },
+    "searchPlaceholder": "Search company or analyst",
+    "note": "Click a front page to read the full analysis."
+  },
+  "portfolio": {
+    "header": {
+      "title": "Portfolio",
+      "intro": "Our holdings and how the portfolio has performed against the Stockholm Stock Exchange."
+    },
+    "holdingsTitle": "Holdings",
+    "disclaimer": "Placeholder text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Past performance is not a reliable indicator of future returns."
+  },
+  "organisation": {
+    "header": {
+      "title": "Organisation",
+      "intro": "Students in business, economics and engineering at Linköping University."
+    },
+    "leadershipTitle": "Leadership",
+    "seniorTitle": "Senior equity analysts",
+    "juniorTitle": "Junior equity analysts"
+  },
+  "partners": {
+    "title": "Our partners",
+    "intro": "BAM works with firms that share our interest in rigorous analysis and in developing the next generation of investment professionals.",
+    "whyPartner": {
+      "title": "Why partner with BAM",
+      "note": "Sample text for the board to confirm.",
+      "reasons": [
+        {
+          "title": "Meet the analysts",
+          "text": "Case evenings and guest lectures with students who analyse Nordic companies every week."
+        },
+        {
+          "title": "Reach Börsgruppen",
+          "text": "BAM is part of Börsgruppen, with about 5,300 members at Linköping University."
+        },
+        {
+          "title": "Recruit early",
+          "text": "Get to know strong candidates from business and engineering programmes before they graduate."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Become a partner",
+      "text": "Contact our CEO & President, Carl Röjvall, at {email}",
+      "button": "Get in touch"
+    }
+  },
+  "getInvolved": {
+    "header": {
+      "title": "Get involved",
+      "intro": "Learn analysis and valuation by doing it, with a real portfolio and a committee that listens to your pitch."
+    },
+    "values": {
+      "title": "What we value",
+      "lead": "We care more about who you are than what you already know. Interest and ambition count the most when we read applications. Previous knowledge of finance does not.",
+      "text": "Everything you need to write your first analysis, you will learn with us. What we look for is curiosity about companies and markets, the drive to dig deeper than the obvious answer, and the will to put in the work together with the team.",
+      "items": [
+        {
+          "title": "Interest",
+          "text": "You follow companies, markets or the economy because you find it genuinely interesting."
+        },
+        {
+          "title": "Ambition",
+          "text": "You want to learn fast, take on responsibility and do work you are proud of."
+        },
+        {
+          "title": "Curiosity",
+          "text": "You ask why, challenge assumptions and enjoy finding things others missed."
+        },
+        {
+          "title": "Team spirit",
+          "text": "You share what you learn and help the people around you get better."
+        }
+      ]
+    },
+    "firstSemester": {
+      "title": "Your first semester",
+      "lead": "Your first semester in BAM is an internal training programme run by our senior analysts. It ends in a competition among the new junior analysts.",
+      "steps": [
+        {
+          "title": "Kick-off",
+          "text": "Meet the team and the senior analysts who will lead your training."
+        },
+        {
+          "title": "Training",
+          "text": "Weekly sessions on financial statements, valuation models and how to build an investment case."
+        },
+        {
+          "title": "Case work",
+          "text": "Analyse a real company in a small group, with a senior analyst as your mentor."
+        },
+        {
+          "title": "Competition",
+          "text": "The junior analysts compete with their pitches in front of the committee and the senior analysts."
+        }
+      ]
+    },
+    "intakes": {
+      "title": "Two intakes a year",
+      "items": [
+        {
+          "title": "Nolle-P",
+          "text": "We recruit during the introduction weeks at the start of the autumn term."
+        },
+        {
+          "title": "January",
+          "text": "A second round opens at the start of the spring term."
+        }
+      ]
+    },
+    "exchange": {
+      "title": "On exchange in Linköping?",
+      "text": "BAM International lets exchange students join us for a semester, attend our training and make a pitch.",
+      "button": "BAM International"
+    },
+    "contact": {
+      "title": "Questions before you apply?",
+      "text": "Email {email} or find us at Börsgruppen's events.",
+      "button": "Contact BAM"
+    }
+  },
+  "international": {
+    "header": {
+      "title": "BAM International",
+      "intro": "A one-semester programme for exchange students: join the team, attend our training and make a pitch."
+    },
+    "facts": [
+      {
+        "title": "One semester",
+        "text": "Autumn or spring term"
+      },
+      {
+        "title": "One pitch",
+        "text": "To the investment committee"
+      },
+      {
+        "title": "In English",
+        "text": "All sessions and materials"
+      }
+    ],
+    "whatItIs": {
+      "title": "What it is",
+      "lead": "BAM International gives exchange students the chance to work alongside our analysts for the semester they spend in Linköping. You become part of the team, learn how we analyse and value companies, and finish the semester with a pitch of your own.",
+      "text": "The programme is a good fit if you are interested in equity research, asset management or investment banking, and want hands-on experience with a real portfolio while you are on exchange."
+    },
+    "semester": {
+      "title": "Your semester in BAM",
+      "steps": [
+        {
+          "title": "1. Welcome",
+          "text": "Meet the team, get a mentor among the senior analysts and learn how BAM works."
+        },
+        {
+          "title": "2. Training",
+          "text": "Join our sessions on financial statements, valuation and how to build a case."
+        },
+        {
+          "title": "3. Analysis",
+          "text": "Choose a company and work on the analysis together with a BAM analyst."
+        },
+        {
+          "title": "4. Pitch",
+          "text": "Present your case to the investment committee at the end of the semester."
+        }
+      ]
+    },
+    "whoCanApply": {
+      "title": "Who can apply",
+      "items": [
+        {
+          "title": "Exchange students",
+          "text": "You are studying at Linköping University on exchange for at least one semester."
+        },
+        {
+          "title": "Any programme",
+          "text": "Business, engineering or something else. Curiosity matters more than previous experience."
+        },
+        {
+          "title": "Interest in markets",
+          "text": "You want to learn how companies are valued and are ready to put in the work for a pitch."
+        },
+        {
+          "title": "English is enough",
+          "text": "All training, meetings and the pitch are held in English."
+        }
+      ]
+    },
+    "intakes": [
+      {
+        "title": "Autumn intake",
+        "text": "Apply at the start of the autumn term. More details will be published here."
+      },
+      {
+        "title": "Spring intake",
+        "text": "Apply at the start of the spring term. More details will be published here."
+      }
+    ],
+    "contact": {
+      "title": "Interested in BAM International?",
+      "text": "Email {email} and tell us when your exchange semester starts.",
+      "button": "Contact BAM"
+    }
+  },
+  "footer": {
+    "about": "Börsgruppen Asset Management is the investment fund of Börsgruppen, Sweden's largest student finance association with about 5,300 members. Founded in 2017, it is the first and only student-run fund at Linköping University, where students learn equity research and valuation by managing a real portfolio.",
+    "address": "c/o Börsgruppen, IEI, Linköping University\n581 83 Linköping, Sweden",
+    "legalName": "Börsgruppen Asset Management AB · Reg. no. 559122-0313",
+    "disclaimer": "Student research for educational purposes. Not investment advice."
+  }
+}

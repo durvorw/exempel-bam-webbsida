@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAM Website Draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=EB+Garamond:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal, calm: a student fund that wants to look like a serious house
+   IDEA the annual review of a Nordic asset manager: navy cover, engraved crest, ruled tables
+   PICTURE the 2025/26 team photo, full width, under a navy cover band
+   COLOUR navy #132A48 from the logo and white only; pale grey panels
+   TYPE Bahnschrift throughout (Barlow where Bahnschrift is not installed); the logo keeps its serif
+   LAYOUT navy header with tabs; each tab a view; phone stacks title, photo, content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#132a48,#e8ecf2);--soft:light-dark(#4b5a70,#aab6c6);--line:light-dark(#d8dde5,#24364f);--navy:#132a48;--panel:light-dark(#f4f5f7,#112138);--acc:light-dark(#132a48,#c9d6e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Bahnschrift,"Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bahnschrift,"Barlow",system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.005em;text-wrap:balance;margin:0}
+a{color:var(--acc)}img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:4px;font-weight:500;text-decoration:none;background:var(--navy);color:#fff;border:1px solid transparent}
+:root[data-theme=dark] .btn{background:#fff;color:#132a48}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:#fff;color:#132a48}}
+.cover .btn,.contact .btn,.note .btn{background:#fff;color:#132a48}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.lead{font-size:18px;color:var(--soft);max-width:62ch}
+.small{font-size:13px;color:var(--soft);margin-top:16px}
+[data-view]{display:none}[data-view].on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:14px}
+.top img{height:34px;width:auto}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#d7deea;text-decoration:none;padding:10px 12px;border-radius:4px;font-size:15px;font-weight:500}
+.tabs a:hover{color:#fff}.tabs a[aria-current=page]{color:#132a48;background:#fff}
+.tabs a:focus-visible,.btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+@media(max-width:600px){.top .wrap{padding-block:12px 4px}.top img{height:30px}.tabs{width:100%;justify-content:space-between;gap:0}.tabs a{padding:10px 4px;font-size:13.5px}}
+@media(max-width:600px){.tabs .lg{display:none}.tabs a{padding:8px 5px;font-size:13.5px}}
+@media(max-width:420px){.tabs a{padding:8px 3px;font-size:12.5px}}
+@media(max-width:380px){.tabs a{padding:8px 2px}}
+@media(max-width:350px){.tabs a{font-size:11.5px}}
+</style>
+<header class="top">
+<div class="wrap">
+<a class="brand-link" href="#home" aria-label="Börsgruppen Asset Management – home"><span class="brand"><span class="emb"><img src="img/mark-white.png" alt=""><img class="bamw" src="img/bam-word-white.png" alt=""></span><span class="brand-t"><b>Börsgruppen</b><span>Asset Management</span></span></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav class="tabs" id="main-nav" aria-label="Main">
+<a href="#home">Home</a><a href="#about">About</a><a href="#analyses">Analyses</a><a href="#portfolio">Portfolio</a><a href="#team">Organisation</a><a href="#international">International</a><a class="cta" href="#join">Get involved</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+<style>
+.logo{background:#fff;border:1px solid var(--line);border-radius:4px;height:112px;display:grid;place-items:center;padding:20px 24px}
+.logo{--lk:66px}.logo img{max-height:56px;max-width:100%;width:auto;object-fit:contain}
+.logo span{font-weight:600;font-size:18px;color:#132a48;text-align:center;line-height:1.2}
+.plist .logo{height:150px;--lk:74px}.plist .logo img{max-height:72px}
+.cover{background:var(--navy);color:#fff;padding-top:clamp(24px,3.5vw,44px)}
+
+.cover .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.cover .grid{text-align:center;padding-top:clamp(12px,3vw,40px)}
+.cover .grid h1{max-width:none;margin:18px auto 0}
+.cover h1 .sub{display:block;color:#aebbd0;font-family:Bahnschrift,"Barlow",system-ui,sans-serif;font-weight:400;font-size:clamp(15px,1.3vw,18px);letter-spacing:.01em;margin-top:14px;line-height:1.4}
+.cover .since{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto!important;font-size:13px!important;letter-spacing:.2em;text-transform:uppercase;color:#aebbd0!important;font-weight:600}
+.cover .since::before,.cover .since::after{content:"";width:clamp(28px,6vw,64px);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45))}
+.cover .since::after{transform:scaleX(-1)}
+.cover .since i{font-style:normal;opacity:.6}
+.cover .since span{white-space:nowrap}
+@media(max-width:480px){.cover .since{gap:10px;font-size:11.5px!important;letter-spacing:.14em}.cover .since::before,.cover .since::after{width:18px}}
+.cover .grid p:not(.since){margin-inline:auto}
+.cover .ctas{justify-content:center;margin-top:28px}
+.cover .lede{max-width:58ch;margin:18px auto 0;font-size:17px;color:#c9d2df}
+.cover h1{font-size:clamp(30px,4vw,54px);font-weight:300;line-height:1.12;letter-spacing:-.01em}
+.cover p{color:#c9d2df;font-size:17px;max-width:62ch;margin:12px 0 0}
+.photo{height:clamp(220px,34vw,460px);width:100%;object-fit:cover;object-position:50% 30%}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ctas .btn.ghost{color:#fff}
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.aud a{background:var(--bg);padding:28px;text-decoration:none;color:var(--ink)}
+.aud a:hover h3{color:var(--acc)}
+.aud h3{font-size:26px;margin-bottom:10px}.aud p{margin:0;color:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(30px,3.6vw,42px)}
+@media(max-width:820px){.cover .grid,.aud{grid-template-columns:minmax(0,1fr)}}
+.hsec{padding-bottom:clamp(48px,7vw,104px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:st}
+.steps div{position:relative;padding-top:56px}
+.steps div::before{counter-increment:st;content:"0" counter(st);position:absolute;top:0;left:0;font-family:Bahnschrift,"Barlow",system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.08em;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--grad-navy);box-shadow:0 6px 16px rgba(10,25,48,.22)}
+.steps div::after{content:"";position:absolute;top:20px;left:52px;right:-12px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--line),transparent)}
+.steps div:last-child::after{display:none}
+.steps h3{font-size:22px;margin-bottom:6px}.steps p{margin:0;color:var(--soft)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.steps div:nth-child(2)::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.steps div::after{display:none}}
+.intl-band{position:relative;overflow:hidden;background:var(--grad-navy);color:#fff;border-radius:var(--r,14px);padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(10,25,48,.22)}
+.intl-band::after{content:"";position:absolute;right:-40px;bottom:-60px;width:340px;height:280px;background:url(img/mark-white.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.intl-band>*{position:relative;z-index:1}
+.intl-band small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#aebbd0;font-weight:600;margin-bottom:10px}
+.intl-band h2{font-size:clamp(28px,3.4vw,40px)}
+.intl-band p{color:#c9d2df;max-width:56ch;margin:12px 0 0;font-size:17px}
+.intl-band .btn{background:#fff;color:#132a48}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.duo>div{background:var(--grad-card);border:1px solid var(--line);border-radius:var(--r,14px);padding:clamp(28px,4vw,44px);box-shadow:var(--shadow)}
+.duo h3{font-size:28px;margin-bottom:8px}.duo p{color:var(--soft);margin:0 0 22px}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="cover">
+<div class="wrap grid">
+<div>
+<p class="since"><span data-c="home.hero.since">Since 2017</span><i>·</i><span><b id="n-members">25</b> <span data-c="home.hero.members">active members</span></span></p>
+<h1><span data-c="home.hero.title">Learn to invest by investing.</span> <span class="sub" data-c="home.hero.subtitle">The student investment fund at Linköping University</span></h1>
+<div class="ctas"><a class="btn" href="#join" data-c="home.hero.mainButton">Get involved</a><a class="btn ghost" href="#analyses" data-c="home.hero.secondButton">Read our analyses</a></div>
+</div>
+</div>
+<img class="photo" src="img/team-2025.jpg" srcset="img/team-2025-1600.jpg 1600w, img/team-2025.jpg 3200w" sizes="100vw" alt="The BAM team in suits outside Linköping University">
+</div>
+<div class="band wrap">
+<div class="aud" data-list="home.audiences">
+<a href="#partners"><h3 data-f="title">For partners</h3><p data-f="text">Work with a committed group of students who analyse Nordic companies every week.</p></a>
+<a href="#team"><h3 data-f="title">For employers</h3><p data-f="text">Meet analysts from business, industrial engineering and engineering programmes.</p></a>
+<a href="#join"><h3 data-f="title">For students</h3><p data-f="text">Learn valuation hands-on. We recruit at Nolle-P and in January, and exchange students can join BAM International.</p></a>
+</div>
+</div>
+<div class="wrap hsec">
+<div class="sec-h"><h2 data-c="home.howItWorks.title">How BAM works</h2><a href="#about" data-c="home.howItWorks.link">More about BAM →</a></div>
+<div class="steps" data-list="home.howItWorks.steps">
+<div><h3 data-f="title">Learn</h3><p data-f="text">New members spend their first semester in training led by our senior analysts, ending in a pitch competition.</p></div>
+<div><h3 data-f="title">Analyse</h3><p data-f="text">Analysts research Nordic companies and write full equity reports.</p></div>
+<div><h3 data-f="title">Pitch</h3><p data-f="text">Every idea is pitched to the investment committee, which decides whether to invest.</p></div>
+<div><h3 data-f="title">Invest</h3><p data-f="text">Approved ideas go into a real, diversified portfolio that we follow over time.</p></div>
+</div>
+</div>
+<div class="wrap hsec">
+<div class="intl-band">
+<div><small data-c="home.international.label">New programme</small><h2 data-c="home.international.title">BAM International</h2><p data-c="home.international.text">On exchange in Linköping? Join BAM for a semester, attend our training sessions and pitch a company to the investment committee.</p></div>
+<a class="btn" href="#international" data-c="home.international.button">Learn more</a>
+</div>
+</div>
+<div class="wrap hsec">
+<div class="sec-h"><h2 data-c="home.partners.title">Our partners</h2><a href="#partners" data-c="home.partners.link">About our partnerships →</a></div>
+<div class="strip" id="home-partners"></div>
+</div>
+<div class="wrap hsec">
+<div class="duo">
+<div><h3 data-c="home.joinCard.title">Join BAM</h3><p data-c="home.joinCard.text">We recruit at Nolle-P in the autumn and again in January. Interest and ambition matter more than previous knowledge.</p><a class="btn" href="#join" data-c="home.joinCard.button">How to apply</a></div>
+<div><h3 data-c="home.partnerCard.title">Partner with us</h3><p data-c="home.partnerCard.text">Meet motivated analysts through case evenings, guest lectures and early recruitment.</p><a class="btn" href="#partners" data-c="home.partnerCard.button">Become a partner</a></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section data-view="about">
+<style>
+.pagehead{background:var(--navy);color:#fff;padding-block:clamp(36px,5vw,64px)}
+.pagehead h1{font-size:clamp(36px,4.6vw,52px)}.pagehead p{color:#c9d2df;font-size:18px;max-width:62ch;margin:14px 0 0}
+/* Every page header has the same height, so the navy edge doesn't jump when switching tabs.
+   Keep intros to about 110 characters (two lines on desktop, three on phones). */
+.pagehead .wrap{min-height:var(--phh,calc(clamp(36px,4.6vw,52px)*1.1 + 72px))} /* h1 + two lines of intro */
+.ph-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.ph-row .sample{margin-top:0}
+@media(max-width:600px){.pagehead p{font-size:16px}.pagehead .wrap{--phh:132px}} /* h1 + three lines */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px}
+.two h2{font-size:clamp(28px,3.2vw,38px)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.rules div{border-top:2px solid var(--ink);padding-top:14px}
+.rules h3{font-size:22px;margin-bottom:6px}.rules p{margin:0;color:var(--soft)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ladder div{background:var(--panel);padding:20px;border-radius:4px}
+.ladder b{display:block;font-family:Bahnschrift,"Barlow",system-ui,sans-serif;font-weight:500;font-size:21px;margin-bottom:6px}
+.ladder span{color:var(--soft);font-size:15px}
+.note{background:var(--panel);padding:28px;border-radius:4px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+@media(max-width:820px){.two,.rules{grid-template-columns:minmax(0,1fr)}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ladder{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pagehead"><div class="wrap"><h1 data-c="about.header.title">About BAM</h1><p data-c="about.header.intro">Founded in 2017, BAM is the first and only student-run investment fund at Linköping University.</p></div></div>
+<div class="band wrap two">
+<h2 data-c="about.whoWeAre.title">Who we are</h2>
+<div>
+<p class="lead" style="margin-top:0" data-c="about.whoWeAre.lead">BAM is a wholly owned subsidiary of Börsgruppen, Sweden's largest student finance association with about 5,300 members. Our investments are made independently of Börsgruppen and its board.</p>
+<p style="color:var(--soft)" data-c="about.whoWeAre.text">Since merging with Börsgruppen's analysis committee in 2020/21, BAM offers more positions and runs a structured programme where students learn company analysis and valuation and apply it to a real portfolio.</p>
+</div>
+</div>
+<div class="wrap two" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 data-c="about.howWeInvest.title">How we invest</h2>
+<div class="rules" data-list="about.howWeInvest.principles">
+<div><h3 data-f="title">Broad diversification</h3><p data-f="text">Listed companies, funds and bonds, spread across industries and regions. Core markets are the Nordics, Germany, the UK, the US and Canada.</p></div>
+<div><h3 data-f="title">Sustainability screening</h3><p data-f="text">We follow Swedbank Robur's policy and exclude companies with over 5% of revenue from tobacco, controversial weapons, pornography or fossil fuels.</p></div>
+<div><h3 data-f="title">At least SEK 100 million</h3><p data-f="text">Companies with a market capitalisation below SEK 100 million are outside our universe.</p></div>
+<div><h3 data-f="title">Three-way review</h3><p data-f="text">Every company is assessed on ecological, social and economic sustainability before it can become a holding.</p></div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 style="font-size:clamp(28px,3.2vw,38px);margin-bottom:20px" data-c="about.committee.title">How the committee works</h2>
+<div class="ladder" data-list="about.committee.steps">
+<div><b data-f="title">Internal training</b><span data-f="text">New members spend their first semester in training led by senior analysts, ending in a junior analyst competition.</span></div>
+<div><b data-f="title">Junior analyst</b><span data-f="text">Writes analyses and pitches ideas to the investment committee.</span></div>
+<div><b data-f="title">Senior analyst</b><span data-f="text">Takes on more responsibility after time as a junior analyst.</span></div>
+<div><b data-f="title">Portfolio manager</b><span data-f="text">Chosen within the committee from the senior analysts.</span></div>
+</div>
+<p style="color:var(--soft);margin:16px 0 32px" data-c="about.committee.note">The chair is elected at Börsgruppen's spring meeting, like the other board members.</p>
+<div class="note"><div><h3 style="font-size:26px" data-c="about.nordnet.title">Holdings and performance</h3><p style="margin:6px 0 0;color:var(--soft)" data-c="about.nordnet.text">The portfolio is published on our Nordnet profile.</p></div><a class="btn" href="https://www.nordnet.se/forum/medlem/borsgruppen-asset-management" data-href="site.nordnet" data-c="about.nordnet.button">View on Nordnet</a></div>
+</div>
+</section>
+
+<!-- ANALYSES -->
+<section data-view="analyses">
+<style>
+.search{position:relative;display:block;max-width:560px;margin-bottom:32px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--soft);fill:none;stroke-width:2}
+.search input{width:100%;font:17px Bahnschrift,"Barlow",system-ui,sans-serif;min-height:52px;padding:0 16px 0 48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:2px solid var(--ink);outline-offset:1px}
+
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+@media(max-width:760px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.pager span{font-size:15px;color:var(--soft)}
+.pager div{display:flex;gap:8px}
+.pager button{font:15px Bahnschrift,"Barlow",system-ui,sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pager button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pager button:disabled{opacity:.35;cursor:default}
+.card{display:block;text-decoration:none;color:var(--ink)}
+.card .vis{aspect-ratio:16/9;border-radius:4px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;transition:transform .2s}
+.card .vis img{width:100%;height:100%;object-fit:contain}
+.card .mono{width:100%;height:100%;display:grid;place-items:center;background:#132a48;color:#fff;font-size:40px;font-weight:600;letter-spacing:.02em}
+.card:hover .vis{transform:translateY(-3px)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.card b{display:block;font-size:19px;font-weight:600;margin-top:12px;line-height:1.2}
+.card span{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.empty{padding:40px 0;color:var(--soft);grid-column:1/-1}
+</style>
+<div class="pagehead"><div class="wrap"><h1 data-c="analyses.header.title">Analyses</h1><p data-c="analyses.header.intro">Equity research written by BAM's student analysts.</p></div></div>
+<div class="band wrap">
+<label class="search" for="q"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search analyses</span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input id="q" type="search" placeholder="Search company or analyst" data-ph="analyses.searchPlaceholder" autocomplete="off"></label>
+<div class="agrid" id="rows"></div>
+<nav class="pager" id="pager" aria-label="Analysis pages"></nav>
+<p class="small" style="margin-top:40px" data-c="analyses.note">Click a front page to read the full analysis.</p>
+</div>
+</section>
+<!-- PORTFOLIO -->
+<section data-view="portfolio">
+<style>
+.sample{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:3px 8px;margin-top:18px;color:#fff}
+.pf{padding-block:clamp(32px,5vw,64px)}
+.ranges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.ranges button{font:15px Bahnschrift,"Barlow",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background-color .18s,border-color .18s}
+.ranges button:hover{border-color:var(--ink);background:var(--panel)}
+.ranges button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+.kpis div{padding:16px 0}.kpis div+div{padding-left:20px;border-left:1px solid var(--line)}
+.kpis b{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;color:var(--soft)}.kpis .short{display:none}
+.chart{position:relative;height:320px;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart .grid line{stroke:var(--line)}.chart .ax text{fill:var(--soft);font:12px Bahnschrift,"Barlow",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.chart .lp{fill:none;stroke:var(--ink);stroke-width:2.25}.chart .lb{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .zero{stroke:var(--soft);stroke-width:1}
+.chart .cx{stroke:var(--soft);stroke-width:1}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 6px 18px rgba(19,42,72,.12);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip b{font-weight:600}
+.legend{display:flex;gap:20px;font-size:14px;color:var(--soft);margin-top:12px}
+.legend i{display:inline-block;width:22px;height:0;border-top:2.25px solid var(--ink);vertical-align:middle;margin-right:8px}
+.legend i.b{border-top:1.5px dashed var(--soft)}
+.htable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.htable th{text-align:left;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.htable td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.htable tr:hover td{background:var(--panel)}
+.htable .r{text-align:right;padding-right:0}
+.htable td:first-child b{font-weight:600}
+.wbar{display:flex;align-items:center;gap:10px}.wbar i{display:block;height:6px;background:var(--ink);border-radius:3px;min-width:2px}
+.wbar span{min-width:46px}
+.neg{color:var(--soft)}
+@media(max-width:600px){.ranges{flex-wrap:nowrap;gap:4px}.ranges button{flex:1;padding:0;min-width:0;font-size:14px}.kpis span{font-size:13px}.kpis .full{display:none}.kpis .short{display:inline}.chart{height:240px}.kpis div+div{padding-left:12px}.htable .sec{display:none}.wbar i{display:none}}
+</style>
+<div class="pagehead"><div class="wrap"><div class="ph-row"><h1 data-c="portfolio.header.title">Portfolio</h1><span class="sample" id="pf-sample">Sample data</span></div><p data-c="portfolio.header.intro">Our holdings and how the portfolio has performed against the Stockholm Stock Exchange.</p></div></div>
+<div class="wrap pf">
+<div class="ranges" id="ranges" role="group" aria-label="Period"></div>
+<div class="kpis"><div><b id="kp">–</b><span>BAM portfolio</span></div><div><b id="kb">–</b><span><span class="full" id="bm-full">OMX Stockholm PI</span><span class="short" id="bm-short">OMXSPI</span></span></div><div><b id="kx">–</b><span>Excess return</span></div></div>
+<div class="chart" id="chart"></div>
+<div class="legend"><span><i></i>BAM portfolio</span><span><i class="b"></i><span id="bm-leg">OMX Stockholm PI</span></span></div>
+<p class="small" id="asof"></p>
+<div class="sec-h" style="margin-top:56px"><h2 data-c="portfolio.holdingsTitle">Holdings</h2></div>
+<div style="overflow-x:auto"><table class="htable"><thead><tr><th>Holding</th><th class="sec">Sector</th><th>Weight</th><th class="r">Return since purchase</th></tr></thead><tbody id="hold"></tbody></table></div>
+<p class="small" data-c="portfolio.disclaimer">Placeholder text. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Past performance is not a reliable indicator of future returns.</p>
+</div>
+</section>
+
+<!-- TEAM -->
+<section data-view="team">
+<style>
+.people{--cols:5;--gap:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:32px var(--gap)}
+.person{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));min-width:0;text-align:center}
+.person img,.person .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:4px;background:var(--panel)}
+.person .ph{display:grid;place-items:center;color:var(--soft);font-size:40px;font-weight:600}
+.person b{display:block;margin-top:12px;font-size:17px;line-height:1.25}
+.person em{display:block;font-style:normal;color:var(--ink);font-size:14px;font-weight:600;margin-top:3px}
+.person span{display:block;font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.4}
+.team h2{font-size:clamp(28px,3.2vw,38px);margin:64px 0 24px;text-align:center}
+@media(max-width:1000px){.people{--cols:4}}
+@media(max-width:760px){.people{--cols:3}}
+@media(max-width:520px){.people{--cols:2;--gap:14px;row-gap:24px}.person b{font-size:15px}.person em,.person span{font-size:13px}}
+</style>
+<div class="pagehead"><div class="wrap"><h1 data-c="organisation.header.title">Organisation</h1><p data-c="organisation.header.intro">Students in business, economics and engineering at Linköping University.</p></div></div>
+<img class="photo" src="img/team-2025.jpg" srcset="img/team-2025-1600.jpg 1600w, img/team-2025.jpg 3200w" sizes="100vw" alt="The BAM team in suits outside Linköping University">
+<div class="band wrap team">
+<h2 style="margin-top:0" data-c="organisation.leadershipTitle">Leadership</h2><div class="people" id="ceo"></div><div class="people" id="leads" style="margin-top:32px"></div>
+<h2 data-c="organisation.seniorTitle">Senior equity analysts</h2><div class="people" id="seniors"></div>
+<h2 data-c="organisation.juniorTitle">Junior equity analysts</h2><div class="people" id="juniors"></div>
+</div>
+</section>
+
+<!-- PARTNERS -->
+<section data-view="about" id="partners-sec">
+<style>
+.plist{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.logo.main{grid-column:1/-1;height:200px;position:relative;--lk:150px}.logo.main img{max-height:none}
+.plist .logo.main{height:260px;--lk:190px}
+.logo.main small{position:absolute;top:14px;left:18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5b6b80;font-weight:600}
+@media(max-width:600px){.plist,.strip{grid-template-columns:1fr 1fr;gap:10px}.plist .logo,.strip .logo{height:96px;padding:14px;--lk:52px}.plist .logo.main,.strip .logo.main{height:150px;--lk:110px}}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.offer div{border-top:2px solid var(--ink);padding-top:14px}.offer h3{font-size:22px;margin-bottom:6px}.offer p{margin:0;color:var(--soft)}
+.contact{background:var(--navy);color:#fff;border-radius:4px;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.contact p{color:#c9d2df;margin:8px 0 0}.contact a{color:#fff}
+@media(max-width:820px){.offer{grid-template-columns:minmax(0,1fr)}}
+#partners-sec{scroll-margin-top:72px}
+.psec{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,88px)}
+</style>
+<div class="wrap"><div class="psec">
+<h2 style="font-size:clamp(28px,3.2vw,38px)" data-c="partners.title">Our partners</h2>
+<p class="lead" style="margin:10px 0 28px" data-c="partners.intro">BAM works with firms that share our interest in rigorous analysis and in developing the next generation of investment professionals.</p>
+<div class="plist" id="plist"></div>
+</div></div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 style="font-size:clamp(28px,3.2vw,38px);margin-bottom:8px" data-c="partners.whyPartner.title">Why partner with BAM</h2>
+<p class="small" style="margin:0 0 24px" data-c="partners.whyPartner.note">Sample text for the board to confirm.</p>
+<div class="offer" data-list="partners.whyPartner.reasons">
+<div><h3 data-f="title">Meet the analysts</h3><p data-f="text">Case evenings and guest lectures with students who analyse Nordic companies every week.</p></div>
+<div><h3 data-f="title">Reach Börsgruppen</h3><p data-f="text">BAM is part of Börsgruppen, with about 5,300 members at Linköping University.</p></div>
+<div><h3 data-f="title">Recruit early</h3><p data-f="text">Get to know strong candidates from business and engineering programmes before they graduate.</p></div>
+</div>
+<div class="contact" style="margin-top:48px"><div><h2 style="font-size:32px" data-c="partners.contact.title">Become a partner</h2><p data-c="partners.contact.text">Contact our CEO & President, Carl Röjvall, at <a href="mailto:bam@borsgruppen.se">bam@borsgruppen.se</a></p></div><a class="btn" href="mailto:bam@borsgruppen.se" data-mail="site.email" data-c="partners.contact.button">Get in touch</a></div>
+</div>
+</section>
+
+<!-- JOIN -->
+<section data-view="join">
+<style>
+.intake{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.intake div{background:var(--panel);border-radius:4px;padding:32px}
+.intake h3{font-size:30px;margin-bottom:8px}.intake p{margin:0;color:var(--soft)}
+</style>
+<div class="pagehead"><div class="wrap"><h1 data-c="getInvolved.header.title">Get involved</h1><p data-c="getInvolved.header.intro">Learn analysis and valuation by doing it, with a real portfolio and a committee that listens to your pitch.</p></div></div>
+<div class="band wrap two">
+<h2 data-c="getInvolved.values.title">What we value</h2>
+<div>
+<p class="lead" style="margin-top:0" data-c="getInvolved.values.lead">We care more about who you are than what you already know. Interest and ambition count the most when we read applications. Previous knowledge of finance does not.</p>
+<p style="color:var(--soft)" data-c="getInvolved.values.text">Everything you need to write your first analysis, you will learn with us. What we look for is curiosity about companies and markets, the drive to dig deeper than the obvious answer, and the will to put in the work together with the team.</p>
+<div class="rules" style="margin-top:32px" data-list="getInvolved.values.items">
+<div><h3 data-f="title">Interest</h3><p data-f="text">You follow companies, markets or the economy because you find it genuinely interesting.</p></div>
+<div><h3 data-f="title">Ambition</h3><p data-f="text">You want to learn fast, take on responsibility and do work you are proud of.</p></div>
+<div><h3 data-f="title">Curiosity</h3><p data-f="text">You ask why, challenge assumptions and enjoy finding things others missed.</p></div>
+<div><h3 data-f="title">Team spirit</h3><p data-f="text">You share what you learn and help the people around you get better.</p></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<div class="sec-h"><h2 style="font-size:clamp(28px,3.2vw,38px)" data-c="getInvolved.firstSemester.title">Your first semester</h2></div>
+<p class="lead" style="margin:-8px 0 36px" data-c="getInvolved.firstSemester.lead">Your first semester in BAM is an internal training programme run by our senior analysts. It ends in a competition among the new junior analysts.</p>
+<div class="steps" data-list="getInvolved.firstSemester.steps">
+<div><h3 data-f="title">Kick-off</h3><p data-f="text">Meet the team and the senior analysts who will lead your training.</p></div>
+<div><h3 data-f="title">Training</h3><p data-f="text">Weekly sessions on financial statements, valuation models and how to build an investment case.</p></div>
+<div><h3 data-f="title">Case work</h3><p data-f="text">Analyse a real company in a small group, with a senior analyst as your mentor.</p></div>
+<div><h3 data-f="title">Competition</h3><p data-f="text">The junior analysts compete with their pitches in front of the committee and the senior analysts.</p></div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 style="font-size:clamp(28px,3.2vw,38px);margin-bottom:24px" data-c="getInvolved.intakes.title">Two intakes a year</h2>
+<div class="intake" data-list="getInvolved.intakes.items">
+<div><h3 data-f="title">Nolle-P</h3><p data-f="text">We recruit during the introduction weeks at the start of the autumn term.</p></div>
+<div><h3 data-f="title">January</h3><p data-f="text">A second round opens at the start of the spring term.</p></div>
+</div>
+<div class="note" style="margin-top:56px"><div><h3 style="font-size:26px" data-c="getInvolved.exchange.title">On exchange in Linköping?</h3><p style="margin:6px 0 0;color:var(--soft)" data-c="getInvolved.exchange.text">BAM International lets exchange students join us for a semester, attend our training and make a pitch.</p></div><a class="btn" href="#international" data-c="getInvolved.exchange.button">BAM International</a></div>
+<div class="contact" style="margin-top:32px"><div><h2 style="font-size:32px" data-c="getInvolved.contact.title">Questions before you apply?</h2><p data-c="getInvolved.contact.text">Email <a href="mailto:bam@borsgruppen.se">bam@borsgruppen.se</a> or find us at Börsgruppen's events.</p></div><a class="btn" href="mailto:bam@borsgruppen.se" data-mail="site.email" data-c="getInvolved.contact.button">Contact BAM</a></div>
+</div>
+</section>
+
+<!-- INTERNATIONAL – placeholder text, to be revised with the group. -->
+<section data-view="international">
+<style>
+.intl-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:clamp(32px,4vw,56px)}
+.intl-facts div{border-top:2px solid var(--ink);padding-top:12px}
+.intl-facts b{display:block;font-family:Bahnschrift,"Barlow",system-ui,sans-serif;font-weight:500;font-size:22px}
+.intl-facts span{font-size:15px;color:var(--soft)}
+@media(max-width:600px){.intl-facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="pagehead"><div class="wrap"><h1 data-c="international.header.title">BAM International</h1><p data-c="international.header.intro">A one-semester programme for exchange students: join the team, attend our training and make a pitch.</p></div></div>
+<div class="wrap intl-facts" data-list="international.facts">
+<div><b data-f="title">One semester</b><span data-f="text">Autumn or spring term</span></div>
+<div><b data-f="title">One pitch</b><span data-f="text">To the investment committee</span></div>
+<div><b data-f="title">In English</b><span data-f="text">All sessions and materials</span></div>
+</div>
+<div class="band wrap two">
+<h2 data-c="international.whatItIs.title">What it is</h2>
+<div>
+<p class="lead" style="margin-top:0" data-c="international.whatItIs.lead">BAM International gives exchange students the chance to work alongside our analysts for the semester they spend in Linköping. You become part of the team, learn how we analyse and value companies, and finish the semester with a pitch of your own.</p>
+<p style="color:var(--soft)" data-c="international.whatItIs.text">The programme is a good fit if you are interested in equity research, asset management or investment banking, and want hands-on experience with a real portfolio while you are on exchange.</p>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 style="font-size:clamp(28px,3.2vw,38px);margin-bottom:20px" data-c="international.semester.title">Your semester in BAM</h2>
+<div class="ladder" data-list="international.semester.steps">
+<div><b data-f="title">1. Welcome</b><span data-f="text">Meet the team, get a mentor among the senior analysts and learn how BAM works.</span></div>
+<div><b data-f="title">2. Training</b><span data-f="text">Join our sessions on financial statements, valuation and how to build a case.</span></div>
+<div><b data-f="title">3. Analysis</b><span data-f="text">Choose a company and work on the analysis together with a BAM analyst.</span></div>
+<div><b data-f="title">4. Pitch</b><span data-f="text">Present your case to the investment committee at the end of the semester.</span></div>
+</div>
+</div>
+<div class="wrap two" style="padding-bottom:clamp(40px,6vw,88px)">
+<h2 data-c="international.whoCanApply.title">Who can apply</h2>
+<div class="rules" data-list="international.whoCanApply.items">
+<div><h3 data-f="title">Exchange students</h3><p data-f="text">You are studying at Linköping University on exchange for at least one semester.</p></div>
+<div><h3 data-f="title">Any programme</h3><p data-f="text">Business, engineering or something else. Curiosity matters more than previous experience.</p></div>
+<div><h3 data-f="title">Interest in markets</h3><p data-f="text">You want to learn how companies are valued and are ready to put in the work for a pitch.</p></div>
+<div><h3 data-f="title">English is enough</h3><p data-f="text">All training, meetings and the pitch are held in English.</p></div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom:clamp(40px,6vw,88px)">
+<div class="intake" data-list="international.intakes">
+<div><h3 data-f="title">Autumn intake</h3><p data-f="text">Apply at the start of the autumn term. More details will be published here.</p></div>
+<div><h3 data-f="title">Spring intake</h3><p data-f="text">Apply at the start of the spring term. More details will be published here.</p></div>
+</div>
+<div class="contact" style="margin-top:32px"><div><h2 style="font-size:32px" data-c="international.contact.title">Interested in BAM International?</h2><p data-c="international.contact.text">Email <a href="mailto:bam@borsgruppen.se">bam@borsgruppen.se</a> and tell us when your exchange semester starts.</p></div><a class="btn" href="mailto:bam@borsgruppen.se?subject=BAM%20International" data-mail="site.email" data-subject="BAM International" data-c="international.contact.button">Contact BAM</a></div>
+</div>
+</section>
+</main>
+
+<style>
+.viewer{position:fixed;inset:0;z-index:20;background:light-dark(#e9ecf0,#081120);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.vbar{flex:none;background:#132a48;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,12px)}
+.vbar b{display:block;font-size:19px;line-height:1.2}.vbar span{display:block;font-size:13px;color:#c9d2df}
+.vact{display:flex;align-items:center;gap:8px;flex:none}
+.vact .btn{background:#fff;color:#132a48;min-height:40px;padding:0 14px;font-size:14px}
+.vx{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;color:#fff;text-decoration:none;font-size:28px;line-height:1}
+.vx:hover{background:rgba(255,255,255,.12)}.vx:focus-visible{outline:2px solid #fff}
+.vpages{flex:1;min-height:0;display:flex}
+.vpages:has(iframe){position:relative;background:#525659}
+.vpages:has(iframe)::before{content:"Loading the PDF…";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.vpages iframe{position:relative;flex:1;width:100%;height:100%;border:0;background:transparent}
+.vmob{margin:auto;max-width:520px;padding:24px 16px;text-align:center;overflow-y:auto}
+.vmob img{width:100%;height:auto;aspect-ratio:16/9;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-bottom:20px}
+.vcount{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+</style>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
+<div class="vbar"><div><b id="vt"></b><span id="va"></span></div><div class="vact"><a class="btn" id="vpdf" target="_blank" rel="noopener" href="#">PDF</a><a class="vx" href="#analyses" aria-label="Close report">×</a></div></div>
+<div class="vpages" id="vpages"></div>
+</div>
+
+<style>
+footer{background:var(--navy);color:#c9d2df;font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr) minmax(0,1fr);gap:40px 64px;padding-block:clamp(48px,6vw,80px) 44px}
+.fh{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-weight:600;margin:0 0 26px}
+.fh::after{content:"";display:block;width:36px;height:2px;border-radius:2px;background:rgba(255,255,255,.6);margin-top:14px}
+.fabout p{max-width:58ch;line-height:1.75;margin:24px 0 0}
+.social{display:flex;gap:10px;margin-top:26px}
+.social a{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#fff;transition:background-color .18s,border-color .18s,transform .18s}
+.social a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);transform:translateY(-2px)}
+.social svg{width:19px;height:19px;fill:currentColor}
+.flinks a{display:block;color:#c9d2df;text-decoration:none;padding:5px 0;width:fit-content}
+.flinks a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.fcontact dl{margin:0}.fcontact dt{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fa0b8;font-weight:600}
+.fcontact dd{margin:5px 0 18px;color:#fff}.fcontact dd:last-child{margin-bottom:0}
+.fcontact a{color:#fff;text-decoration:none;overflow-wrap:anywhere}.fcontact a:hover{text-decoration:underline;text-underline-offset:3px}
+.fbottom{border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-block:20px 24px;font-size:13px;color:#8fa0b8}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fabout{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+<div class="wrap fgrid">
+<div class="fabout">
+<h2 class="fh">About BAM</h2>
+<span class="brand" role="img" aria-label="Börsgruppen Asset Management"><span class="emb"><img src="img/mark-white.png" alt=""><img class="bamw" src="img/bam-word-white.png" alt=""></span><span class="brand-t"><b>Börsgruppen</b><span>Asset Management</span></span></span>
+<p data-c="footer.about">Börsgruppen Asset Management is the investment fund of Börsgruppen, Sweden's largest student finance association with about 5,300 members. Founded in 2017, it is the first and only student-run fund at Linköping University, where students learn equity research and valuation by managing a real portfolio.</p>
+<div class="social">
+<a href="https://www.linkedin.com/company/b%C3%B6rsgruppen-asset-management" data-href="site.linkedin" aria-label="BAM on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+<a href="https://www.borsgruppenliu.com" data-href="site.borsgruppen" aria-label="Börsgruppen's website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.07 16zm2.95-8H5.07a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4h-3.38z"/></svg></a>
+<a href="mailto:bam@borsgruppen.se" data-mail="site.email" aria-label="Email BAM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z"/></svg></a>
+</div>
+</div>
+<nav class="flinks" aria-label="Footer">
+<h2 class="fh">Explore</h2>
+<a href="#about">About</a><a href="#analyses">Analyses</a><a href="#portfolio">Portfolio</a><a href="#team">Organisation</a><a href="#partners">Partners</a><a href="#join">Get involved</a><a href="#international">BAM International</a>
+</nav>
+<div class="fcontact">
+<h2 class="fh">Contact BAM</h2>
+<dl>
+<dt>General enquiries</dt><dd><a href="mailto:bam@borsgruppen.se" data-mail="site.email">bam@borsgruppen.se</a></dd>
+<dt>Partnerships</dt><dd><a href="mailto:bam.external@borsgruppen.se" data-mail="site.partnerEmail">bam.external@borsgruppen.se</a></dd>
+<dt>The student association</dt><dd><a href="https://www.borsgruppenliu.com">borsgruppenliu.com</a></dd>
+<dt>Address</dt><dd data-c="footer.address">c/o Börsgruppen, IEI, Linköping University<br>581 83 Linköping, Sweden</dd>
+</dl>
+</div>
+</div>
+<div class="wrap fbottom">
+<span>© <span id="yr">2026</span> <span data-c="footer.legalName">Börsgruppen Asset Management AB · Reg. no. 559122-0313</span></span>
+<span data-c="footer.disclaimer">Student research for educational purposes. Not investment advice.</span>
+</div>
+</footer>
+
+<script>
+// All content lives in data/*.json and data/portfolio-series.csv, edited by hand or through Pages CMS (.pages.yml).
+// This script loads those files, fills in the page texts and builds the lists. Edit the data files, not this block.
+(async()=>{
+const load=async(f,fb)=>{try{const r=await fetch(f,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return f.endsWith('.csv')?await r.text():await r.json();}catch(e){console.warn('Could not load '+f+'. Is the site served over http? (python3 -m http.server)');return fb;}};
+const [CONTENT,TEAMD,ANAD,PARTD,PFJ,CSV]=await Promise.all([load('data/content.json',{}),load('data/team.json',{people:[]}),load('data/analyses.json',{reports:[]}),load('data/partners.json',{partners:[]}),load('data/portfolio.json',{holdings:[]}),load('data/portfolio-series.csv','')]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pslug=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// A file name alone ("anna.jpg") lives in the default folder; a path from the CMS ("img/team/anna.jpg") is used as is.
+const asset=(v,dir)=>!v?'':/[\/:]/.test(v)?String(v).replace(/^\//,''):dir+v;
+
+// ---- Page texts: elements tagged data-c="page.key" get their text from data/content.json ----
+// {email} and {partnerEmail} are replaced by the addresses under "site"; email addresses become links; new lines become line breaks.
+{
+  const C=CONTENT||{},site=C.site||{},pick=k=>k.split('.').reduce((o,p)=>o==null?o:o[p],C);
+  const fmt=v=>esc(v).replace(/\{(\w+)\}/g,(m,k)=>site[k]!=null?esc(site[k]):m).replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,e=>`<a href="mailto:${e}">${e}</a>`).replace(/\n/g,'<br>');
+  // Lists (data-list): one copy of the existing markup per item, fields marked data-f.
+  for(const box of document.querySelectorAll('[data-list]')){
+    const items=pick(box.dataset.list);if(!Array.isArray(items))continue;
+    const tpl=[...box.children];if(!tpl.length)continue;
+    box.replaceChildren(...items.map((it,i)=>{const n=tpl[Math.min(i,tpl.length-1)].cloneNode(true);
+      for(const f of n.querySelectorAll('[data-f]')){const v=it&&it[f.dataset.f];if(v==null||v==='')f.remove();else f.innerHTML=fmt(v);}
+      return n;}));
+  }
+  for(const el of document.querySelectorAll('[data-c]')){const v=pick(el.dataset.c);if(typeof v==='string'||typeof v==='number')el.innerHTML=fmt(v);}
+  for(const el of document.querySelectorAll('[data-ph]')){const v=pick(el.dataset.ph);if(v)el.placeholder=v;}
+  for(const el of document.querySelectorAll('[data-href]')){const v=pick(el.dataset.href);if(v)el.href=v;}
+  for(const el of document.querySelectorAll('[data-mail]')){const v=pick(el.dataset.mail);if(!v)continue;
+    el.href='mailto:'+v+(el.dataset.subject?'?subject='+encodeURIComponent(el.dataset.subject):'');
+    if(!el.dataset.c&&!el.children.length)el.textContent=v;}
+}
+
+const AN=ANAD.reports||[];
+const A=AN.map(r=>{const f=r.file||pslug(r.company);return {co:r.company,an:r.analysts||'',f,pdf:asset(r.pdf,'reports/')||'reports/'+f+'.pdf',cover:asset(r.cover,'img/analyses/')||'img/analyses/'+f+'.jpg',pages:r.pages,date:r.last?'':(r.date||'')};}); // last: true puts a report at the end of the register
+const TEAM=TEAMD.people||[];
+const PARTNERS=[...(PARTD.partners||[])].sort((x,y)=>(y.main?1:0)-(x.main?1:0));
+const $=id=>document.getElementById(id);
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+// Logo height scaled by aspect ratio so every logo gets roughly the same visual area.
+const logos=PARTNERS.map(p=>`<div class="logo${p.main?' main':''}">${p.main?'<small>Main sponsor</small>':''}<img src="${esc(asset(p.logo,'img/partners/'))}" alt="${esc(p.name)}" loading="lazy"${p.ratio?'':' data-auto'} style="height:calc(var(--lk) / ${Math.sqrt(p.ratio||3).toFixed(3)})"></div>`).join('');
+$('home-partners').innerHTML=logos;$('plist').innerHTML=logos;
+// No ratio given (e.g. a logo added in the CMS): work it out from the image itself.
+for(const im of document.querySelectorAll('.logo img[data-auto]'))im.addEventListener('load',()=>{if(im.naturalWidth&&im.naturalHeight)im.style.height=`calc(var(--lk) / ${Math.sqrt(im.naturalWidth/im.naturalHeight).toFixed(3)})`;});
+const toName=im=>{const t=document.createElement('span');t.textContent=im.alt;im.replaceWith(t);};
+for(const im of document.querySelectorAll('.logo img')){if(im.complete&&!im.naturalWidth&&im.currentSrc)toName(im);else im.addEventListener('error',()=>toName(im));}
+const card=(name,role,prog,photo)=>{const pic=photo?`<img src="${esc(asset(photo,'img/team/'))}" alt="${esc(name)}" loading="lazy">`:`<div class="ph" aria-hidden="true">${esc(ini(name))}</div>`;return `<div class="person">${pic}<b>${esc(name)}</b>${role?`<em>${esc(role)}</em>`:''}${prog?`<span>${esc(prog)}</span>`:''}</div>`;};
+const grp=g=>TEAM.filter(p=>p.group===g).map(p=>card(p.name,p.role,p.programme,p.photo)).join('');
+$('ceo').innerHTML=grp('ceo');$('leads').innerHTML=grp('leadership');$('seniors').innerHTML=grp('senior');$('juniors').innerHTML=grp('junior');
+
+let pg=0;const PER=6;
+const render=()=>{
+  const ql=$('q').value.trim().toLowerCase();
+  const r=A.filter(a=>!ql||(a.co+' '+a.an).toLowerCase().includes(ql)).sort((x,y)=>y.date.localeCompare(x.date)||x.co.localeCompare(y.co,'sv'));
+  const pages=Math.max(1,Math.ceil(r.length/PER));if(pg>=pages)pg=pages-1;const vis=r.slice(pg*PER,pg*PER+PER);
+  $('pager').innerHTML=r.length>PER?`<span>${pg*PER+1}–${pg*PER+vis.length} of ${r.length}</span><div><button type="button" data-p="${pg-1}" ${pg?'':'disabled'} aria-label="Previous page">←</button>${Array.from({length:pages},(_,i)=>`<button type="button" data-p="${i}" aria-current="${i===pg}">${i+1}</button>`).join('')}<button type="button" data-p="${pg+1}" ${pg<pages-1?'':'disabled'} aria-label="Next page">→</button></div>`:(r.length?`<span>${r.length} ${r.length===1?'analysis':'analyses'}</span>`:'');
+  $('rows').innerHTML=vis.length?vis.map(a=>`<a class="card" href="#a-${esc(a.f)}"><div class="vis"><img src="${esc(a.cover)}" alt="Front page of the ${esc(a.co)} analysis" data-i="${esc(ini(a.co))}"></div><b>${esc(a.co)}</b><span>${esc(a.an)}</span></a>`).join(''):`<p class="empty">No analyses match your search.</p>`;
+  for(const im of document.querySelectorAll('#rows img')){const f=()=>{const d=document.createElement('div');d.className='mono';d.textContent=im.dataset.i;im.replaceWith(d);};if(im.complete&&!im.naturalWidth&&im.currentSrc)f();else im.addEventListener('error',f);}
+};
+$('q').addEventListener('input',()=>{pg=0;render();});
+$('pager').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;pg=+b.dataset.p;render();});
+render();
+
+$('yr').textContent=new Date().getFullYear();
+$('n-members').textContent=TEAM.length; // everyone in data/team.json
+
+// ---- Portfolio: holdings in data/portfolio.json, daily index values in data/portfolio-series.csv ----
+const PFD=PFJ;
+// CSV rows: date,portfolio,benchmark (header line optional). Any start value works; the chart rebases.
+let SER=String(CSV||'').split(/\r?\n/).map(l=>l.split(/[,;\t]/).map(c=>c.trim())).filter(c=>/^\d{4}-\d{2}-\d{2}$/.test(c[0])&&!isNaN(parseFloat(c[1]))&&!isNaN(parseFloat(c[2]))).map(c=>[c[0],+c[1],+c[2]]).sort((a,b)=>a[0].localeCompare(b[0]));
+if(SER.length<2){ // no real data yet: generate a placeholder series for the layout
+  let a=172;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const g=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());let p=100,b=100;SER=[];
+  for(let d=new Date(Date.UTC(2022,8,1));d<=new Date(Date.UTC(2026,11,2));d.setUTCDate(d.getUTCDate()+1)){const w=d.getUTCDay();if(!w||w===6)continue;const m=g();b*=1+0.00026+0.0092*m;p*=1+0.00034+0.0084*m+0.0032*g();SER.push([d.toISOString().slice(0,10),+p.toFixed(3),+b.toFixed(3)]);}
+}
+const PF={series:SER,updated:SER[SER.length-1][0]};
+$('pf-sample').hidden=!PFD.sample;
+$('bm-full').textContent=$('bm-leg').textContent=PFD.benchmark;$('bm-short').textContent=PFD.benchmarkShort||PFD.benchmark;
+const pct=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%';
+const fmtD=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const RANGES=[['1M',1],['3M',3],['6M',6],['YTD','ytd'],['1Y',12],['3Y',36],['Max','max']];
+let rng='YTD';
+$('ranges').innerHTML=RANGES.map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${r[0]===rng}">${r[0]}</button>`).join('');
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rng=b.dataset.r;for(const x of $('ranges').children)x.setAttribute('aria-pressed',x===b);drawPF();});
+$('asof').textContent='Index values as of '+fmtD(PF.updated)+'.'+(PFD.sample?' Sample data generated for layout only.':'');
+$('hold').innerHTML=(PFD.holdings||[]).map(h=>`<tr><td><b>${esc(h.name)}</b></td><td class="sec">${esc(h.sector||'')}</td><td><div class="wbar"><span>${(+h.weight).toFixed(1)}%</span><i style="width:${h.weight*6}px"></i></div></td><td class="r ${h.ret<0?'neg':''}">${h.ret==null?'–':pct(h.ret)}</td></tr>`).join('');
+const slicePF=()=>{const S=PF.series,last=new Date(PF.updated+'T00:00:00Z');const def=RANGES.find(r=>r[0]===rng)[1];let from;
+  if(def==='max')return S;
+  if(def==='ytd'){const y=last.getUTCFullYear()+'-01-01';const i=S.findIndex(r=>r[0]>=y);return S.slice(Math.max(0,i-1));}
+  const d=new Date(last);d.setUTCMonth(d.getUTCMonth()-def);from=d.toISOString().slice(0,10);const i=S.findIndex(r=>r[0]>=from);return S.slice(Math.max(0,i-1));};
+function drawPF(){const el=$('chart'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+  const S=slicePF(),p0=S[0][1],b0=S[0][2],P=S.map(r=>(r[1]/p0-1)*100),B=S.map(r=>(r[2]/b0-1)*100);
+  const fin=(v,id)=>{$(id).textContent=pct(v);};fin(P.at(-1),'kp');fin(B.at(-1),'kb');fin(P.at(-1)-B.at(-1),'kx');
+  let lo=Math.min(0,...P,...B),hi=Math.max(0,...P,...B);const span=hi-lo||1;
+  const steps=[1,2,5,10,20,25,50,100];const st=steps.find(s=>span/s<=5)||200;lo-=span*.06;hi+=span*.06;
+  const L=48,R=8,T=10,Bm=28,x=i=>L+(W-L-R)*i/(S.length-1),y=v=>T+(H-T-Bm)*(hi-v)/(hi-lo);
+  const line=A=>A.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+  let g='',ax='';for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`;ax+=`<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}%</text>`;}
+  const n=W<500?3:5;for(let k=0;k<n;k++){const i=Math.round((S.length-1)*k/(n-1));const d=new Date(S[i][0]+'T00:00:00Z');const lab=S.length>300?d.toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});ax+=`<text x="${x(i)}" y="${H-6}" text-anchor="${k===0?'start':k===n-1?'end':'middle'}">${lab}</text>`;}
+  el.innerHTML=`<svg role="img" aria-label="Return over ${rng}: portfolio ${pct(P.at(-1))}, benchmark ${pct(B.at(-1))}"><g class="grid">${g}</g><line class="zero" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><g class="ax">${ax}</g><path class="lb" d="${line(B)}"/><path class="lp" d="${line(P)}"/><line class="cx" id="cx" y1="${T}" y2="${H-Bm}" visibility="hidden"/><circle id="cd" r="4" fill="var(--ink)" visibility="hidden"/></svg><div class="tip" id="tip" hidden></div>`;
+  const svg=el.querySelector('svg'),tip=$('tip'),cx=$('cx'),cd=$('cd');
+  const move=e=>{const r=svg.getBoundingClientRect(),mx=e.clientX-r.left;if(mx<L||mx>W-R){hide();return;}const i=Math.round((mx-L)/(W-L-R)*(S.length-1));
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('visibility','visible');cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(P[i]));cd.setAttribute('visibility','visible');
+    tip.hidden=false;tip.innerHTML=`${fmtD(S[i][0])}<br><b>BAM ${pct(P[i])}</b><br>${esc(PFD.benchmarkShort||PFD.benchmark)} ${pct(B[i])}`;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(x(i)-tw/2,0),W-tw)+'px';};
+  const hide=()=>{tip.hidden=true;cx.setAttribute('visibility','hidden');cd.setAttribute('visibility','hidden');};
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);svg.addEventListener('pointerleave',hide);}
+addEventListener('resize',()=>{if(cur==='portfolio')drawPF();});
+
+const views=['home','about','analyses','portfolio','team','join','international'];
+let cur='';
+const show=v=>{
+  for(const s of document.querySelectorAll('[data-view]'))s.classList.toggle('on',s.dataset.view===v);
+  for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+  if(cur!==v)window.scrollTo(0,0);
+  cur=v;
+  if(v==='portfolio')drawPF();
+};
+const vw=$('viewer');
+const openViewer=rec=>{
+  $('vt').textContent=rec.co;$('va').textContent=rec.an;$('vpdf').href=rec.pdf;
+  const n=rec.pages,pdf=esc(rec.pdf);
+  // Phones and tablets can't show a PDF inside a page, so they get the cover and a button that opens the PDF itself.
+  $('vpages').innerHTML=matchMedia('(pointer:coarse)').matches
+    ?`<div class="vmob"><img src="${esc(rec.cover)}" alt="Front page of the ${esc(rec.co)} analysis"><a class="btn" href="${pdf}" target="_blank" rel="noopener">Open the PDF</a>${n?`<p class="vcount">${n} pages</p>`:''}</div>`
+    :`<iframe src="${pdf}#view=FitH" title="${esc(rec.co)} analysis (PDF)"></iframe>`;
+  vw.hidden=false;document.body.style.overflow='hidden';
+  vw.querySelector('.vx').focus({preventScroll:true});
+};
+const closeViewer=()=>{if(vw.hidden)return;vw.hidden=true;$('vpages').innerHTML='';document.body.style.overflow='';};
+const route=()=>{
+  const h=location.hash.slice(1),m=h.match(/^a-([a-z0-9-]+)$/),rec=m&&A.find(a=>a.f===m[1]);
+  if(rec){show('analyses');openViewer(rec);return;}
+  closeViewer();
+  // Partners now live at the bottom of About; #partners still works and scrolls there.
+  if(h==='partners'){show('about');$('partners-sec').scrollIntoView();return;}
+  if(h==='about'&&cur==='about')window.scrollTo(0,0);
+  show(views.includes(h)?h:'home');
+};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!vw.hidden)location.hash='analyses';});
+const top=document.querySelector('.top'),mb=document.querySelector('.menu-btn');
+mb.addEventListener('click',()=>{const o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
+addEventListener('hashchange',()=>{top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');});
+addEventListener('hashchange',route);route();
+})();
+</script>
+<style>
+/* Hover highlights */
+.btn,.tabs a,.pager button,.aud a,.vx,.card .vis,.sec-h a{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.btn:hover{background:#21436f;transform:translateY(-1px);box-shadow:0 6px 16px rgba(19,42,72,.25)}
+.btn:active{transform:none;box-shadow:none}
+.cover .btn:hover,.contact .btn:hover,.note .btn:hover,.vact .btn:hover{background:#dfe7f2;color:#132a48;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+:root[data-theme=dark] .btn:hover{background:#dfe7f2;color:#132a48}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:hover{background:#dfe7f2;color:#132a48}}
+.btn.ghost:hover,.cover .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+.tabs a:not([aria-current=page]):hover{background:rgba(255,255,255,.12)}
+.pager button:not(:disabled):not([aria-current=true]):hover{border-color:var(--ink);background:var(--panel)}
+.aud a:hover{background:var(--panel)}
+.card:hover .vis{border-color:var(--ink);box-shadow:0 10px 24px rgba(19,42,72,.18)}
+.card:hover b{text-decoration:underline;text-underline-offset:3px}
+.sec-h a:hover{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+<style>
+/* ---------- Logo lockup: griffin | BÖRSGRUPPEN / ASSET MANAGEMENT ---------- */
+.brand-link{text-decoration:none;color:#fff;border-radius:6px}
+.brand-link:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff}
+.top .brand img,footer .brand img{height:44px;width:auto;margin:0;flex:none}
+.brand-t{display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:1px solid rgba(255,255,255,.32);line-height:1.1;white-space:nowrap}
+.brand-t b{font-weight:700;font-size:18px;text-transform:uppercase;align-self:flex-start}
+.brand-t>span{align-self:flex-start}
+.brand-t span{font-weight:400;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#c3cddb}
+.brand-link:hover .brand-t span{color:#fff}
+/* Emblem (griffin over BAM) is exactly as tall as the two text lines: the griffin's top lines up with the cap top of
+   BÖRSGRUPPEN and the bottom of BAM with the baseline of ASSET MANAGEMENT; BAM has the same cap height as that line.
+   --b / --a are the two font sizes, --g the space between the lines. Line boxes are trimmed to cap height (.74/.72). */
+.brand{--b:26px;--a:15px;--g:15px;--c:calc(1.1 * .657);align-items:stretch}
+/* wordmark in EB Garamond (same serif as BAM); cap height .657em, umlaut top .795em */
+.brand-t{--c:calc(1.1 * .657);--u:calc(var(--b) * 1.1 * .138);font-family:"EB Garamond",Garamond,"Times New Roman",serif;gap:0;justify-content:space-between;line-height:1;padding-top:var(--u);height:calc((var(--b) + var(--a)) * var(--c) + var(--g))}
+.brand-t b,.brand-t>span{font-family:inherit;font-weight:400!important;line-height:.657;position:relative;top:-.0265em}
+.brand-t b{font-size:calc(var(--b) * 1.1)!important}
+.brand-t>span{font-size:calc(var(--a) * 1.1)!important}
+.emb{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:none}
+.top .brand .emb img,footer .brand .emb img{margin:0;width:auto;flex:none}
+.top .brand .emb img:first-child,footer .brand .emb img:first-child{height:calc(var(--b) * var(--c) + var(--g) - 4px)}
+.top .brand .bamw,footer .brand .bamw{height:calc(var(--a) * var(--c))}
+@media(max-width:600px){.brand{--b:19px;--a:11.5px;--g:10px}}
+@media(max-width:1120px){.tabs{width:100%;justify-content:space-between}}
+/* Phones: the tabs fold into a menu button (seven tabs with these labels don't fit on one line). */
+.menu-btn{display:none}
+@media(max-width:700px){
+  .top .wrap{flex-wrap:wrap;padding-block:12px}
+  .menu-btn{display:grid;align-content:center;justify-items:center;gap:5px;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:transparent;cursor:pointer;padding:0}
+  .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+  .menu-btn:hover{background:rgba(255,255,255,.1)}
+  .menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .top.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .top.open .menu-btn span:nth-child(2){opacity:0}
+  .top.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .tabs{display:none;width:100%;flex-direction:column;gap:2px;padding:10px 0 6px;overflow:visible}
+  .top.open .tabs{display:flex}
+  .tabs a,.tabs a.cta{padding:12px 14px!important;font-size:17px!important;border-radius:8px}
+}
+@media(max-width:600px){.top .brand img{height:36px}.brand{gap:11px}.brand-t{padding-left:11px}.brand-t b{font-size:15px}.brand-t span{font-size:9.5px;letter-spacing:.3em}}
+
+/* ---------- Softer shapes and gradients ---------- */
+:root{--r:14px;--r-sm:10px;
+  --grad-navy:radial-gradient(800px 360px at 85% 115%,rgba(122,160,214,.22),transparent 62%),radial-gradient(700px 360px at -10% 120%,rgba(70,110,170,.18),transparent 60%),linear-gradient(180deg,#0f2240 0%,#132a48 55%,#183660 100%);
+  --grad-card:linear-gradient(160deg,light-dark(#f7f9fc,#14284a) 0%,light-dark(#eef2f7,#0f2140) 100%);
+  --shadow:0 1px 2px rgba(10,25,48,.06),0 8px 24px rgba(10,25,48,.08)}
+.top{background:#0f2240}
+.cover,.pagehead{background:var(--grad-navy)}
+footer{background:var(--navy)}
+.contact{background:var(--grad-navy);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{border-radius:6px}
+.tabs a{border-radius:6px}
+.ladder div,.intake div,.note,.aud a{background:var(--grad-card);border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow)}
+.aud{gap:16px;background:none;border:0}
+.aud a{transition:transform .25s,box-shadow .25s,border-color .25s}
+.aud a:hover{background:var(--grad-card);transform:translateY(-3px);border-color:var(--ink);box-shadow:0 14px 30px rgba(10,25,48,.14)}
+.ladder div,.intake div{transition:transform .25s,box-shadow .25s}
+.ladder div:hover,.intake div:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,25,48,.14)}
+.card .vis{border-radius:var(--r)}
+.card:hover .vis{box-shadow:0 16px 34px rgba(10,25,48,.2)}
+.logo{border-radius:var(--r);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.logo:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,25,48,.14)}
+.person img,.person .ph{border-radius:var(--r)}
+.photo{border-radius:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%);mask-image:linear-gradient(180deg,transparent 0,#000 20%)} /* blends up into the navy hero */
+.sample{border-radius:999px}
+.search input{border-radius:8px;box-shadow:var(--shadow);padding-left:50px}.search svg{left:20px}
+.search input:focus{outline-offset:2px}
+.pager button{border-radius:6px}
+.htable tr:hover td{background:var(--panel)}
+.vpages img,.vmob img{border-radius:var(--r-sm)}
+/* Rule lines on dark sections get a soft fade instead of a hard edge */
+.rules div,.offer div,.intl-facts div{border-top:0;position:relative}
+.rules div::before,.offer div::before,.intl-facts div::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ink),transparent)}
+
+/* ---------- Motion ---------- */
+/* Elements fade and rise into place as they scroll into view (classes added by the script below). */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* Page titles slide in each time a tab opens */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section.on .pagehead .wrap>*,section.on .cover .grid>div>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+section.on .pagehead .wrap>:nth-child(2),section.on .cover .grid>div>:nth-child(2){animation-delay:.08s}
+section.on .cover .grid>div>:nth-child(3){animation-delay:.16s}
+section.on .cover .grid>div>:nth-child(4){animation-delay:.24s}
+@keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+section.on .photo{animation:drift 1.6s cubic-bezier(.2,.7,.2,1) both}
+.cover{overflow:hidden;background:var(--grad-navy)}
+.cover .grid{padding-bottom:clamp(28px,4vw,56px)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+<script>
+// Logo: spread BÖRSGRUPPEN so it spans exactly as wide as ASSET MANAGEMENT underneath.
+(()=>{
+  const fit=()=>{for(const t of document.querySelectorAll('.brand-t')){
+    const b=t.querySelector('b'),u=t.querySelector('span');
+    b.style.letterSpacing='0px';b.style.marginRight='0px';
+    const uls=parseFloat(getComputedStyle(u).letterSpacing)||0;
+    const target=u.getBoundingClientRect().width-uls; // visible width, without the trailing letter-space
+    const n=[...b.textContent].length,base=b.getBoundingClientRect().width;
+    const ls=Math.max(0,(target-base)/(n-1));
+    b.style.letterSpacing=ls+'px';b.style.marginRight=-ls+'px';}};
+  fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+})();
+// Scroll-in animations: tag content blocks and reveal them when they enter the viewport.
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const SEL='.steps>div,.intl-band,.duo>div,.flinks,.fcontact,.fabout,main h2,main .lead,.aud>a,.ladder>div,.rules>div,.offer>div,.intake>div,.intl-facts>div,.note,.contact,.card,.person,.logo,.kpis,.chart,.htable,.sec-h,.search,footer .wrap>div';
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  const scan=()=>{for(const el of document.querySelectorAll(SEL)){
+    if(el.classList.contains('rv')||el.closest('.pagehead,.cover,.viewer'))continue;
+    const sib=[...el.parentElement.children].filter(c=>c.matches(SEL));
+    el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*.07+'s');
+    el.classList.add('rv');io.observe(el);}};
+  scan();
+  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,30);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
+</html>
