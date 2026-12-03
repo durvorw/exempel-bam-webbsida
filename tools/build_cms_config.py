@@ -153,8 +153,8 @@ content:
             description: Comma-separated names.
             type: string
           - name: date
-            label: Date
-            description: The closing-price date on the front page.
+            label: Publication date
+            description: Shown as "Published" when the report is opened. Use the date on the front page.
             type: date
             options:
               format: yyyy-MM-dd
@@ -185,15 +185,15 @@ content:
             type: boolean
           - name: sector
             label: Sector
-            description: Not shown on the site right now.
+            description: Shown above the company name when the report is opened.
             type: string
           - name: market
             label: Market
-            description: Not shown on the site right now.
+            description: Shown next to the sector, e.g. Sweden.
             type: string
           - name: thesis
             label: Investment thesis
-            description: Not shown on the site right now.
+            description: One or two sentences shown at the top when the report is opened, above the PDF. Leave empty to hide the box.
             type: text
 
   - name: partners

@@ -12,15 +12,17 @@ Audience: partners/sponsors, employers/banks, and students. **English only.**
   (tab labels: Home, About, Analyses, Portfolio, Organisation, International, Get involved – "Get involved" is last, far right, styled like the other tabs). Above ~1160px the tabs sit on the same row as the logo (below that, on their own row). At ≤700px the tabs fold into a menu button (hamburger) that closes on navigation.
   Partners are a section at the bottom of About (same `data-view="about"`); `#partners` still works and scrolls there.
   `#international` is BAM International, the one-semester programme for exchange students.
-  A report opens in a full-screen viewer at `#a-<file>` that embeds `reports/<file>.pdf` (touch devices get the cover and an "Open the PDF" button,
-  since phones can't show a PDF inside a page). The `pages/` images are no longer used by the site.
+  A report opens in a full-screen viewer at `#a-<file>`: a navy summary on top (sector · market, company, "Published" date, analysts,
+  page count, an "Investment thesis" box from `thesis`, and buttons Read the pitch ↓ / Open in new tab / Download PDF), and below it
+  `reports/<file>.pdf` embedded at full height (touch devices get the cover linking to the PDF instead, and no "Read the pitch" button,
+  since phones can't show a PDF inside a page). Empty thesis/sector/date hide their parts; reports with `last: true` show no date. The `pages/` images are no longer used by the site.
 - **All content lives in `data/`** and is loaded with `fetch` at start-up (so the site must be served over http, not opened as a file).
   Edit the data files, not the script in `index.html`. Non-technical editors use **Pages CMS** (app.pagescms.org), configured by `.pages.yml`.
   - `data/content.json` – every static text on every page (headings, paragraphs, buttons, footer), grouped by page, plus `site`
     (general and partnerships email, LinkedIn/Börsgruppen/Nordnet links). In texts, `{email}` / `{partnerEmail}` insert those addresses,
     email addresses are auto-linked and `\n` becomes a line break.
   - `data/team.json` – `people`, in display order: group (`ceo` / `leadership` / `senior` / `junior`), name, role, programme, photo path
-  - `data/analyses.json` – `reports`: company, analysts, date (closing-price date on the front page), pdf and cover paths, page count,
+  - `data/analyses.json` – `reports`: company, analysts, date (publication date, shown in the viewer), sector, market, thesis, pdf and cover paths, page count,
     `file` (slug used in `#a-<file>`; falls back to a slug of the company name), `last`
   - `data/partners.json` – `partners`: name, logo path, `ratio` (optional, measured from the image if empty), `main: true` for the main sponsor
   - `data/portfolio.json` – holdings, benchmark name and `sample` (shows the "Sample data" label);

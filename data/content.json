@@ -137,7 +137,16 @@
       "intro": "Equity research written by BAM's student analysts."
     },
     "searchPlaceholder": "Search company or analyst",
-    "note": "Click a front page to read the full analysis."
+    "note": "Click a front page to read the full analysis.",
+    "viewer": {
+      "back": "← All analyses",
+      "published": "Published",
+      "by": "By",
+      "thesisTitle": "Investment thesis",
+      "read": "Read the pitch",
+      "open": "Open in new tab",
+      "download": "Download PDF"
+    }
   },
   "portfolio": {
     "header": {

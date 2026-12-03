@@ -448,24 +448,51 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 
 <style>
 .viewer{position:fixed;inset:0;z-index:20;background:light-dark(#e9ecf0,#081120);display:flex;flex-direction:column}
+.vscroll{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){.vscroll{scroll-behavior:auto}}
+.vsum{background:var(--grad-navy,#132a48);color:#fff;padding-block:clamp(28px,4vw,52px) clamp(32px,4.5vw,56px)}
+.vsum .wrap{max-width:900px}
+.vtag{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#aebbd0}
+.vsum h1{margin:10px 0 0;font-size:clamp(32px,4.2vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+.vmeta{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#c9d2df}
+.vmeta b{font-weight:500;color:#fff}
+.vthesis{margin-top:28px;padding:22px 24px;border-radius:var(--r,14px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.vthesis h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#aebbd0}
+.vthesis p{margin:8px 0 0;font-size:clamp(18px,1.7vw,21px);line-height:1.5;font-weight:400;color:#fff}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.vbtns .btn[hidden]{display:none}.vbtns .btn{background:#fff;color:#132a48;min-height:44px;padding:0 18px;font-size:15px;gap:8px}
+.vbtns .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.vbtns .btn:hover{background:#e6ebf2}.vbtns .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.vback{color:#fff;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;margin-left:-12px;border-radius:6px}
+.vback:hover{background:rgba(255,255,255,.12)}.vback:focus-visible{outline:2px solid #fff}
 .viewer[hidden]{display:none}
-.vbar{flex:none;background:#132a48;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,12px)}
+.vbar{flex:none;background:#132a48;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,12px);min-height:64px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.1)}
 .vbar b{display:block;font-size:19px;line-height:1.2}.vbar span{display:block;font-size:13px;color:#c9d2df}
 .vact{display:flex;align-items:center;gap:8px;flex:none}
 .vact .btn{background:#fff;color:#132a48;min-height:40px;padding:0 14px;font-size:14px}
 .vx{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;color:#fff;text-decoration:none;font-size:28px;line-height:1}
 .vx:hover{background:rgba(255,255,255,.12)}.vx:focus-visible{outline:2px solid #fff}
-.vpages{flex:1;min-height:0;display:flex}
+.vpages{display:flex;height:calc(100dvh - 64px);scroll-margin-top:0}
 .vpages:has(iframe){position:relative;background:#525659}
 .vpages:has(iframe)::before{content:"Loading the PDF…";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
 .vpages iframe{position:relative;flex:1;width:100%;height:100%;border:0;background:transparent}
-.vmob{margin:auto;max-width:520px;padding:24px 16px;text-align:center;overflow-y:auto}
-.vmob img{width:100%;height:auto;aspect-ratio:16/9;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-bottom:20px}
-.vcount{font-size:13px;color:var(--soft);text-align:center;margin-top:10px}
+.vpages:has(.vmob){height:auto}
+.vmob{margin:auto;max-width:520px;padding:28px 16px 40px;text-align:center}
+.vmob a{display:block;border-radius:6px}.vmob a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.vmob img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-bottom:20px}
 </style>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
-<div class="vbar"><div><b id="vt"></b><span id="va"></span></div><div class="vact"><a class="btn" id="vpdf" target="_blank" rel="noopener" href="#">PDF</a><a class="vx" href="#analyses" aria-label="Close report">×</a></div></div>
+<div class="vbar"><a class="vback" href="#analyses" data-c="analyses.viewer.back">← All analyses</a><div class="vact"><a class="vx" href="#analyses" aria-label="Close report">×</a></div></div>
+<div class="vscroll" id="vscroll">
+<div class="vsum"><div class="wrap">
+<p class="vtag" id="vtag"></p>
+<h1 id="vt"></h1>
+<p class="vmeta"><span id="vdate"><span data-c="analyses.viewer.published">Published</span> <b id="vdatev"></b></span><span><span data-c="analyses.viewer.by">By</span> <b id="va"></b></span><span id="vpg"></span></p>
+<div class="vthesis" id="vthesis"><h2 data-c="analyses.viewer.thesisTitle">Investment thesis</h2><p id="vth"></p></div>
+<div class="vbtns" id="vbtns"><a class="btn" id="vread" href="#vpages"><span data-c="analyses.viewer.read">Read the pitch</span> <span aria-hidden="true">↓</span></a><a class="btn ghost" id="vopen" target="_blank" rel="noopener" href="#"><span data-c="analyses.viewer.open">Open in new tab</span> <span aria-hidden="true">↗</span></a><a class="btn ghost" id="vdl" download href="#"><span data-c="analyses.viewer.download">Download PDF</span> <span aria-hidden="true">⤓</span></a></div>
+</div></div>
 <div class="vpages" id="vpages"></div>
+</div>
 </div>
 
 <style>
@@ -552,7 +579,7 @@ const asset=(v,dir)=>!v?'':/[\/:]/.test(v)?String(v).replace(/^\//,''):dir+v;
 }
 
 const AN=ANAD.reports||[];
-const A=AN.map(r=>{const f=r.file||pslug(r.company);return {co:r.company,an:r.analysts||'',f,pdf:asset(r.pdf,'reports/')||'reports/'+f+'.pdf',cover:asset(r.cover,'img/analyses/')||'img/analyses/'+f+'.jpg',pages:r.pages,date:r.last?'':(r.date||'')};}); // last: true puts a report at the end of the register
+const A=AN.map(r=>{const f=r.file||pslug(r.company);return {co:r.company,an:r.analysts||'',f,pdf:asset(r.pdf,'reports/')||'reports/'+f+'.pdf',cover:asset(r.cover,'img/analyses/')||'img/analyses/'+f+'.jpg',pages:r.pages,date:r.last?'':(r.date||''),thesis:r.thesis||'',sector:r.sector||'',market:r.market||''};}); // last: true puts a report at the end of the register
 const TEAM=TEAMD.people||[];
 const PARTNERS=[...(PARTD.partners||[])].sort((x,y)=>(y.main?1:0)-(x.main?1:0));
 const $=id=>document.getElementById(id);
@@ -638,11 +665,18 @@ const show=v=>{
 };
 const vw=$('viewer');
 const openViewer=rec=>{
-  $('vt').textContent=rec.co;$('va').textContent=rec.an;$('vpdf').href=rec.pdf;
+  $('vt').textContent=rec.co;$('va').textContent=rec.an;
+  $('vtag').textContent=[rec.sector,rec.market].filter(Boolean).join(' · ');$('vtag').hidden=!$('vtag').textContent;
+  $('vdatev').textContent=rec.date?fmtD(rec.date):'';$('vdate').hidden=!rec.date;
+  $('vpg').textContent=rec.pages?rec.pages+' pages':'';$('vpg').hidden=!rec.pages;
+  $('vth').textContent=rec.thesis;$('vthesis').hidden=!rec.thesis;
+  $('vopen').href=rec.pdf;$('vdl').href=rec.pdf;$('vdl').setAttribute('download',rec.f+'.pdf');
+  $('vscroll').scrollTop=0;
+  $('vread').hidden=matchMedia('(pointer:coarse)').matches; // phones get the cover instead of a reader, the buttons above open it
   const n=rec.pages,pdf=esc(rec.pdf);
-  // Phones and tablets can't show a PDF inside a page, so they get the cover and a button that opens the PDF itself.
+  // Phones and tablets can't show a PDF inside a page, so they get the cover, linking to the PDF itself.
   $('vpages').innerHTML=matchMedia('(pointer:coarse)').matches
-    ?`<div class="vmob"><img src="${esc(rec.cover)}" alt="Front page of the ${esc(rec.co)} analysis"><a class="btn" href="${pdf}" target="_blank" rel="noopener">Open the PDF</a>${n?`<p class="vcount">${n} pages</p>`:''}</div>`
+    ?`<div class="vmob"><a href="${pdf}" target="_blank" rel="noopener"><img src="${esc(rec.cover)}" alt="Open the ${esc(rec.co)} analysis (PDF)"></a></div>`
     :`<iframe src="${pdf}#view=FitH" title="${esc(rec.co)} analysis (PDF)"></iframe>`;
   vw.hidden=false;document.body.style.overflow='hidden';
   vw.querySelector('.vx').focus({preventScroll:true});
@@ -658,6 +692,7 @@ const route=()=>{
   show(views.includes(h)?h:'home');
 };
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!vw.hidden)location.hash='analyses';});
+$('vread').addEventListener('click',e=>{e.preventDefault();$('vpages').scrollIntoView({block:'start'});});
 const top=document.querySelector('.top'),mb=document.querySelector('.menu-btn');
 mb.addEventListener('click',()=>{const o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
 addEventListener('hashchange',()=>{top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');});
