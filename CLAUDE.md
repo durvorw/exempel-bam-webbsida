@@ -52,9 +52,11 @@ Audience: partners/sponsors, employers/banks, and students. **English only.**
   Exception: the logo wordmark (BÖRSGRUPPEN / ASSET MANAGEMENT) is EB Garamond 400 (Google Fonts), matching the serif BAM
   under the griffin – no bold. Line boxes are trimmed to Garamond cap height (.657em) in the `.brand-t` CSS.
 - Colours: navy `#132a48` and white only. **No red accent.** Light and dark mode via `light-dark()`.
-- Logo in header and footer is a lockup: emblem (griffin `img/mark-white.png` over the serif BAM `img/bam-word-white.png`) |
-  **BÖRSGRUPPEN** over spaced-out ASSET MANAGEMENT (`.brand`). The emblem is exactly as tall as the two text lines
-  (griffin top = top of the dots on Ö in BÖRSGRUPPEN, BAM = same cap height and baseline as ASSET MANAGEMENT); sizes via `--b --a --g`.
+- Logo in header and footer is a lockup: emblem (griffin `img/mark-white.png` with the serif BAM `img/bam-word-white.png`
+  to its right, in the same proportions as the official logo `img/logo-navy.png`) | **BÖRSGRUPPEN** over spaced-out
+  ASSET MANAGEMENT (`.brand`). The griffin is exactly as tall as the two text lines (top = top of the dots on Ö in
+  BÖRSGRUPPEN, feet = baseline of ASSET MANAGEMENT); sizes via `--b --a --g`, smaller in the footer and at ≤420px
+  so the menu button stays on the same row.
   A small script sets BÖRSGRUPPEN's letter-spacing so both lines are exactly the same width.
 - Soft, not boxy: rounded cards (`--r`), buttons/tabs only slightly rounded (6px), navy gradients (`--grad-navy`) on page
   headers and the home hero (footer stays solid navy). The team photo fades up into the hero, with a hard bottom edge;
