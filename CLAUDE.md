@@ -9,7 +9,7 @@ Audience: partners/sponsors, employers/banks, and students. **English only.**
   (`python3 -m http.server 8000`) and visit http://localhost:8000. Hosted on GitHub Pages.
 - `index.html` holds all markup, CSS and the rendering script. Each page is a `<section data-view="...">`
   and the tabs use hash routing: `#home #about #analyses #portfolio #team #international #join`
-  (tab labels: Home, About, Analyses, Portfolio, Organisation, International, Get involved – "Get involved" is last, far right, styled like the other tabs). At ≤700px the tabs fold into a menu button (hamburger) that closes on navigation.
+  (tab labels: Home, About, Analyses, Portfolio, Organisation, International, Get involved – "Get involved" is last, far right, styled like the other tabs). Above ~1160px the tabs sit on the same row as the logo (below that, on their own row). At ≤700px the tabs fold into a menu button (hamburger) that closes on navigation.
   Partners are a section at the bottom of About (same `data-view="about"`); `#partners` still works and scrolls there.
   `#international` is BAM International, the one-semester programme for exchange students.
   A report opens in a full-screen viewer at `#a-<file>` that embeds `reports/<file>.pdf` (touch devices get the cover and an "Open the PDF" button,

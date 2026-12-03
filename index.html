@@ -36,10 +36,10 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 
 <style>
 .top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:14px}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:14px}
 .top img{height:34px;width:auto}
 .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;color:#d7deea;text-decoration:none;padding:10px 12px;border-radius:4px;font-size:15px;font-weight:500}
+.tabs a{flex:none;color:#d7deea;text-decoration:none;padding:10px 10px;border-radius:4px;font-size:15px;font-weight:500}
 .tabs a:hover{color:#fff}.tabs a[aria-current=page]{color:#132a48;background:#fff}
 .tabs a:focus-visible,.btn:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
 @media(max-width:600px){.top .wrap{padding-block:12px 4px}.top img{height:30px}.tabs{width:100%;justify-content:space-between;gap:0}.tabs a{padding:10px 4px;font-size:13.5px}}
@@ -695,7 +695,7 @@ addEventListener('hashchange',route);route();
 /* Emblem (griffin over BAM) is exactly as tall as the two text lines: the griffin's top lines up with the cap top of
    BÖRSGRUPPEN and the bottom of BAM with the baseline of ASSET MANAGEMENT; BAM has the same cap height as that line.
    --b / --a are the two font sizes, --g the space between the lines. Line boxes are trimmed to cap height (.74/.72). */
-.brand{--b:26px;--a:15px;--g:15px;--c:calc(1.1 * .657);align-items:stretch}
+.brand{--b:23px;--a:13.5px;--g:13px;--c:calc(1.1 * .657);align-items:stretch}
 /* wordmark in EB Garamond (same serif as BAM); cap height .657em, umlaut top .795em */
 .brand-t{--c:calc(1.1 * .657);--u:calc(var(--b) * 1.1 * .138);font-family:"EB Garamond",Garamond,"Times New Roman",serif;gap:0;justify-content:space-between;line-height:1;padding-top:var(--u);height:calc((var(--b) + var(--a)) * var(--c) + var(--g))}
 .brand-t b,.brand-t>span{font-family:inherit;font-weight:400!important;line-height:.657;position:relative;top:-.0265em}
@@ -708,7 +708,7 @@ addEventListener('hashchange',route);route();
 .top .brand .emb img:first-child,footer .brand .emb img:first-child{height:var(--h)}
 .top .brand .emb .bamw,footer .brand .emb .bamw{height:calc(var(--h) * .792);margin:calc(var(--h) * .162) 0 0 calc(var(--h) * .173)}
 @media(max-width:600px){.brand{--b:19px;--a:11.5px;--g:10px}}
-@media(max-width:1120px){.tabs{width:100%;justify-content:space-between}}
+@media(max-width:1160px){.tabs{width:100%;justify-content:space-between}}
 /* Phones: the tabs fold into a menu button (seven tabs with these labels don't fit on one line). */
 .menu-btn{display:none}
 @media(max-width:700px){
@@ -795,8 +795,11 @@ section.on .photo{animation:drift 1.6s cubic-bezier(.2,.7,.2,1) both}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
   const SEL='.steps>div,.intl-band,.duo>div,.flinks,.fcontact,.fabout,main h2,main .lead,.aud>a,.ladder>div,.rules>div,.offer>div,.intake>div,.intl-facts>div,.note,.contact,.card,.person,.logo,.kpis,.chart,.htable,.sec-h,.search,footer .wrap>div';
   const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  // Track observed elements, not the .rv class: lists rebuilt from data/ clone children that already carry .rv
+  const seen=new WeakSet();
   const scan=()=>{for(const el of document.querySelectorAll(SEL)){
-    if(el.classList.contains('rv')||el.closest('.pagehead,.cover,.viewer'))continue;
+    if(seen.has(el)||el.classList.contains('in')||el.closest('.pagehead,.cover,.viewer'))continue;
+    seen.add(el);
     const sib=[...el.parentElement.children].filter(c=>c.matches(SEL));
     el.style.setProperty('--d',Math.min(sib.indexOf(el),6)*.07+'s');
     el.classList.add('rv');io.observe(el);}};
