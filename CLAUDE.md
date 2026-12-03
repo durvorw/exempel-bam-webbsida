@@ -12,9 +12,9 @@ Audience: partners/sponsors, employers/banks, and students. **English only.**
   (tab labels: Home, About, Analyses, Portfolio, Organisation, International, Get involved – "Get involved" is last, far right, styled like the other tabs). Above ~1160px the tabs sit on the same row as the logo (below that, on their own row). At ≤700px the tabs fold into a menu button (hamburger) that closes on navigation.
   Partners are a section at the bottom of About (same `data-view="about"`); `#partners` still works and scrolls there.
   `#international` is BAM International, the one-semester programme for exchange students.
-  A report opens in a full-screen viewer at `#a-<file>`: a navy summary on top (sector · market, company, "Published" date, analysts,
-  page count, an "Investment thesis" box from `thesis`, and buttons Read the pitch ↓ / Open in new tab / Download PDF), and below it
-  `reports/<file>.pdf` embedded at full height (touch devices get the cover linking to the PDF instead, and no "Read the pitch" button,
+  A report opens in a full-screen viewer at `#a-<file>`. On desktop (>900px) the PDF fills the left and the summary is a navy panel on the right; on phones and narrow windows the summary sits on top. The summary shows sector · market, company, "Published" date, analysts,
+  page count, an "Investment thesis" box from `thesis`, and buttons Read the pitch ↓ (stacked layout only) / Open in new tab / Download PDF. The
+  `reports/<file>.pdf` reader has (no thumbnail pane; when stacked, a framed box max 960px wide, about 72% of the screen height) (touch devices get the cover linking to the PDF instead, and no "Read the pitch" button,
   since phones can't show a PDF inside a page). Empty thesis/sector/date hide their parts; reports with `last: true` show no date. The `pages/` images are no longer used by the site.
 - **All content lives in `data/`** and is loaded with `fetch` at start-up (so the site must be served over http, not opened as a file).
   Edit the data files, not the script in `index.html`. Non-technical editors use **Pages CMS** (app.pagescms.org), configured by `.pages.yml`.

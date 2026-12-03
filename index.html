@@ -451,7 +451,7 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 .vscroll{flex:1;min-height:0;overflow-y:auto;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.vscroll{scroll-behavior:auto}}
 .vsum{background:var(--grad-navy,#132a48);color:#fff;padding-block:clamp(28px,4vw,52px) clamp(32px,4.5vw,56px)}
-.vsum .wrap{max-width:900px}
+.vsum .wrap{max-width:calc(960px + 2 * max(5vw,16px))}
 .vtag{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#aebbd0}
 .vsum h1{margin:10px 0 0;font-size:clamp(32px,4.2vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.01em}
 .vmeta{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:#c9d2df}
@@ -472,14 +472,30 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 .vact .btn{background:#fff;color:#132a48;min-height:40px;padding:0 14px;font-size:14px}
 .vx{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;color:#fff;text-decoration:none;font-size:28px;line-height:1}
 .vx:hover{background:rgba(255,255,255,.12)}.vx:focus-visible{outline:2px solid #fff}
-.vpages{display:flex;height:calc(100dvh - 64px);scroll-margin-top:0}
+.vpages{display:flex;width:calc(100% - 2 * max(5vw,16px));max-width:960px;height:min(72dvh,640px);margin:clamp(24px,3.5vw,40px) auto clamp(32px,5vw,56px);border-radius:var(--r,14px);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12),0 12px 32px rgba(10,25,45,.14);scroll-margin-top:24px}
 .vpages:has(iframe){position:relative;background:#525659}
 .vpages:has(iframe)::before{content:"Loading the PDF…";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
 .vpages iframe{position:relative;flex:1;width:100%;height:100%;border:0;background:transparent}
-.vpages:has(.vmob){height:auto}
-.vmob{margin:auto;max-width:520px;padding:28px 16px 40px;text-align:center}
+.vpages:has(.vmob){height:auto;box-shadow:none;overflow:visible}
+.vmob{width:100%;margin:0 auto;max-width:520px;text-align:center}
 .vmob a{display:block;border-radius:6px}.vmob a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.vmob img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-bottom:20px}
+.vmob img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18);margin-bottom:0}
+/* Desktop: the PDF on the left, the summary as a panel on the right; both fit the screen, no page scroll.
+   Phones and narrow windows keep the summary on top and the reader below. */
+@media(min-width:901px){
+  .vscroll{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,400px);grid-template-areas:"pdf sum";gap:24px;padding:24px max(3vw,20px);overflow:hidden;width:100%;max-width:1600px;margin:0 auto;box-sizing:border-box}
+  .vsum{grid-area:sum;min-height:0;overflow-y:auto;border-radius:var(--r,14px);padding:28px 26px}
+  .vsum .wrap{max-width:none;padding:0;margin:0}
+  .vsum h1{font-size:clamp(30px,2.6vw,40px)}
+  .vthesis{margin-top:24px;padding:18px 20px}
+  .vthesis p{font-size:17px}
+  .vbtns{flex-direction:column;margin-top:24px}
+  .vbtns .btn{justify-content:center}
+  #vread{display:none}
+  .vpages{grid-area:pdf;width:auto;max-width:none;height:auto;min-height:0;margin:0}
+  .vpages:has(.vmob){align-items:flex-start}
+  .vmob{max-width:none}
+}
 </style>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vt">
 <div class="vbar"><a class="vback" href="#analyses" data-c="analyses.viewer.back">← All analyses</a><div class="vact"><a class="vx" href="#analyses" aria-label="Close report">×</a></div></div>
@@ -677,7 +693,7 @@ const openViewer=rec=>{
   // Phones and tablets can't show a PDF inside a page, so they get the cover, linking to the PDF itself.
   $('vpages').innerHTML=matchMedia('(pointer:coarse)').matches
     ?`<div class="vmob"><a href="${pdf}" target="_blank" rel="noopener"><img src="${esc(rec.cover)}" alt="Open the ${esc(rec.co)} analysis (PDF)"></a></div>`
-    :`<iframe src="${pdf}#view=FitH" title="${esc(rec.co)} analysis (PDF)"></iframe>`;
+    :`<iframe src="${pdf}#view=FitH&navpanes=0" title="${esc(rec.co)} analysis (PDF)"></iframe>`;
   vw.hidden=false;document.body.style.overflow='hidden';
   vw.querySelector('.vx').focus({preventScroll:true});
 };
